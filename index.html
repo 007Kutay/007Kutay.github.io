@@ -1,707 +1,1159 @@
-<!DOCTYPE html>
-<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kutay Necdet Şen</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>window.tailwind={config:{corePlugins:{preflight:false}}}</script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kutay Necdet Şen — Full-Stack Developer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'ios-bg': '#080808',
+            'ios-surface': '#181818',
+            'ios-surface-elevated': '#242424',
+            'ios-ink': '#F5F5F5',
+            'ios-ink-secondary': '#A3A3A3',
+            'ios-ink-tertiary': '#858585',
+            'ios-border': 'rgba(255, 255, 255, 0.08)',
+            'ios-border-strong': 'rgba(255, 255, 255, 0.18)',
+            'ios-accent': '#FFFFFF',
+            'ios-accent-hover': '#E5E5E5',
+            'ios-pill': 'rgba(255, 255, 255, 0.05)',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '22px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+          },
+          fontFamily: {
+            'display': ['system-ui', '"Segoe UI"', 'sans-serif'],
+            'headline': ['system-ui', '"Segoe UI"', 'sans-serif'],
+            'title': ['system-ui', '"Segoe UI"', 'sans-serif'],
+            'body': ['system-ui', '"Segoe UI"', 'sans-serif'],
+            'label': ['system-ui', '"Segoe UI"', 'sans-serif'],
+            'mono': ['system-ui', '"Segoe UI"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['21px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-lg-mobile': ['19px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['16px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Inter Font & Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
-    :root {
-      --bg-dark: #0b0f17;
-      --text-muted: #7c8594;
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
     }
-    .roadmap-section-wrap {
-      padding: 0 24px;
+
+    /* Clean Architectural Header & Solid Matte Cards */
+    .arch-nav {
+      background: rgba(12, 12, 12, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .roadmap-wrapper {
-      width: 100%;
-      max-width: 1140px;
-      background: radial-gradient(circle at 50% 45%, #121a2a 0%, var(--bg-dark) 80%);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 24px;
-      padding: 28px 24px 24px;
-      box-shadow: 0 28px 70px rgba(0,0,0,0.7);
-      margin: 0 auto;
+
+    .arch-card {
+      background: #181818;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms ease, background-color 180ms ease;
     }
-    .roadmap-legend {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 14px 20px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #cbd5e1;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 7px 14px;
-      border-radius: 9999px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.07);
-      transition: all 0.25s ease;
-    }
-    .legend-item:hover, .legend-item.active {
-      background: rgba(255,255,255,0.09);
-      border-color: rgba(255,255,255,0.22);
-      color: #ffffff;
+
+    .arch-card-interactive:hover {
+      background: #222222;
+      border-color: rgba(255, 255, 255, 0.18);
       transform: translateY(-1px);
     }
-    .brand-swatch {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      flex-shrink: 0;
+
+    .arch-subpanel {
+      background: #121212;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .arch-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    /* Dedicated Frosted Glass Template Containers (Sadece Deneyim & Yetkinlikler için) */
+    .frosted-template {
+      background: linear-gradient(145deg, rgba(58, 58, 58, 0.48) 0%, rgba(28, 28, 28, 0.36) 100%);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 20px 50px -12px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .frosted-inner-surface {
+      background: rgba(12, 12, 12, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .frosted-chip {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Neutral Frosted Glass Skill Pills (Original Brand Logos Inside) */
+    .skill-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: #ffffff;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F5F5F5;
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      transition: transform 160ms cubic-bezier(0.2, 0, 0, 1), background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
     }
-    .brand-swatch img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .svg-scroll-container { width: 100%; overflow-x: auto; padding-bottom: 6px; }
-    .svg-scroll-container::-webkit-scrollbar { height: 6px; }
-    .svg-scroll-container::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 999px; }
-    .svg-scroll-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 999px; }
-    .roadmap-svg { width: 100%; min-width: 960px; height: 440px; display: block; overflow: visible; }
-    .road-base { fill: none; stroke-width: 22; stroke-linecap: round; transition: opacity 0.3s ease, filter 0.3s ease; }
-    .road-beykent { filter: drop-shadow(0 0 8px rgba(253,184,19,0.55)); }
-    .road-decathlon { filter: drop-shadow(0 0 9px rgba(54,67,186,0.75)); }
-    .road-atez { filter: drop-shadow(0 0 8px rgba(232,238,245,0.55)); }
-    .road-dash {
-      fill: none; stroke-width: 2.2; stroke-dasharray: 9 11; stroke-linecap: round;
-      pointer-events: none; animation: dashFlowHorizontal 18s linear infinite;
+
+    .skill-pill:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 6px 18px -4px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
     }
-    @keyframes dashFlowHorizontal { to { stroke-dashoffset: -200; } }
-    .node-circle {
-      stroke: var(--bg-dark); stroke-width: 4; transition: transform 0.25s ease;
-      transform-box: fill-box; transform-origin: center;
+  
+    .roadmap-lane:focus-visible { outline: none; }
+    .roadmap-lane:focus-visible { filter: brightness(1.25); }
+    .arch-card-interactive:hover { transform: none; }
+    body { isolation: isolate; font-family: system-ui, 'Segoe UI', sans-serif; }
+    section { scroll-margin-top: 75px; }
+  
+    #about { scroll-margin-top: 90px; }
+    .about-layout { display:grid; grid-template-columns: minmax(0, 230px) minmax(0,1fr); gap:28px; align-items:center; }
+    .about-photo { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 48%; border-radius:12px; border:1px solid rgba(255,255,255,.14); display:block; }
+    @media(max-width:640px) { .about-layout { grid-template-columns:1fr; gap:20px; } .about-photo { max-width:260px; } }
+  
+    /* ── Mobile & touch improvements ── */
+    a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      display: flex; align-items: stretch;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    .lane-group { cursor: pointer; transition: opacity 0.3s ease; }
-    .lane-group:hover .node-circle, .lane-group.active .node-circle { transform: scale(1.18); }
-    .roadmap-svg.has-hover .lane-group { opacity: 0.22; }
-    .roadmap-svg.has-hover .lane-group.active { opacity: 1; }
-    .time-axis-label { font-size: 11px; fill: #64748b; font-weight: 700; letter-spacing: 0.6px; }
-    .time-grid-line { stroke: rgba(255,255,255,0.08); stroke-width: 1; stroke-dasharray: 4 6; }
-    .detail-card {
-      margin-top: 14px; padding: 14px 20px; border-radius: 16px;
-      background: rgba(18,25,40,0.72); border: 1px solid rgba(255,255,255,0.08);
-      backdrop-filter: blur(10px); display: flex; justify-content: space-between;
-      align-items: center; gap: 16px; flex-wrap: wrap;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    @media(min-width:1280px) { .bottom-nav { display:none; } }
+
+    .bottom-nav-item {
+      flex:1; display:flex; flex-direction:column; align-items:center;
+      justify-content:center; gap:3px; padding:10px 4px 8px;
+      min-height:56px; color:#858585;
+      text-decoration:none; background:none; border:none; cursor:pointer;
+      font-family:system-ui,'Segoe UI',sans-serif;
+      font-size:10px; font-weight:500; letter-spacing:0.1px;
+      -webkit-tap-highlight-color:transparent;
+      transition:color 100ms ease;
+    }
+    .bottom-nav-item:active, .bottom-nav-item.active { color:#F5F5F5; }
+    .bottom-nav-item .material-symbols-outlined { font-size:20px; width:20px; height:20px; line-height:20px !important; }
+
+    @media(max-width:1279px) {
+      #page-wrap { padding-bottom:calc(72px + env(safe-area-inset-bottom,0px)) !important; }
+    }
+
+    .about-nav-label-full { display:inline; }
+    .about-nav-label-short { display:none; }
+    @media(max-width:479px) {
+      .about-nav-label-full { display:none; }
+      .about-nav-label-short { display:inline; }
     }
   </style>
 </head>
-<body>
-
-  <nav>
-    <div class="nav-inner">
-      <span class="nav-logo">Kutay Necdet Şen</span>
-      <ul>
-        <li><a href="#about" data-i18n="nav_about">About</a></li>
-        <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
-        <li><a href="#experience" data-i18n="nav_experience">Experience</a></li>
-
-        <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
-        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-      </ul>
-      <div class="nav-right">
-        <span class="nav-status"><span class="status-dot"></span><span data-i18n="nav_status">Available</span></span>
-        <div class="lang-toggle">
-          <button class="lang-btn active" data-lang="en">EN</button>
-          <span class="lang-sep">|</span>
-          <button class="lang-btn" data-lang="tr">TR</button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <section id="hero">
-    <div class="container">
-      <p class="hero-sub" data-i18n="hero_greeting">Hi, I'm</p>
-      <h1>Kutay Necdet Şen</h1>
-      <p class="hero-title" data-i18n="hero_title">Computer Engineering Student · Full-Stack Developer</p>
-      <p class="hero-desc" data-i18n="hero_desc">I build web platforms and automation systems focused on real user needs. Based in İstanbul, studying at Beykent University.</p>
-      <div class="hero-btns">
-        <a href="https://github.com/007Kutay" class="btn" target="_blank" rel="noopener" data-i18n="hero_btn_work">View Work</a>
-        <a href="#contact" class="btn btn-outline" data-i18n="hero_btn_contact">Get in Touch</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <span class="stat-num">4+</span>
-          <span class="stat-label" data-i18n="stat_projects">Projects</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num">1+</span>
-          <span class="stat-label" data-i18n="stat_coding">Years Coding</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num">1</span>
-          <span class="stat-label" data-i18n="stat_internship">Internship</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="marquee-wrap">
-    <div class="marquee-track">
-      <span class="pill">Node.js</span>
-      <span class="pill">Python</span>
-      <span class="pill">JavaScript</span>
-      <span class="pill">TypeScript</span>
-      <span class="pill">PostgreSQL</span>
-      <span class="pill">SQLite</span>
-      <span class="pill">Docker</span>
-      <span class="pill">Git</span>
-      <span class="pill">Express</span>
-      <span class="pill">HTML</span>
-      <span class="pill">CSS</span>
-      <span class="pill">Figma</span>
-      <span class="pill">REST API</span>
-      <span class="pill">Linux</span>
-      <span class="pill">Jira</span>
-      <span class="pill">YOLO</span>
-      <span class="pill">React</span>
-      <span class="pill">Node.js</span>
-      <span class="pill">Python</span>
-      <span class="pill">JavaScript</span>
-      <span class="pill">TypeScript</span>
-      <span class="pill">PostgreSQL</span>
-      <span class="pill">SQLite</span>
-      <span class="pill">Docker</span>
-      <span class="pill">Git</span>
-      <span class="pill">Express</span>
-      <span class="pill">HTML</span>
-      <span class="pill">CSS</span>
-      <span class="pill">Figma</span>
-      <span class="pill">REST API</span>
-      <span class="pill">Linux</span>
-      <span class="pill">Jira</span>
-      <span class="pill">YOLO</span>
-      <span class="pill">React</span>
-    </div>
+<body class="bg-ios-bg text-ios-ink font-body antialiased selection:bg-white selection:text-[#080808]">
+  <!-- Dark Atmospheric Monochrome Background with Subtle Ambient Glows behind Frosted Templates -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#080808] via-[#141414] to-[#242424]"></div>
+    <div class="absolute top-[42%] -left-24 w-[620px] h-[520px] rounded-full bg-[#555555] opacity-40 blur-[130px]"></div>
+    <div class="absolute top-[55%] -right-24 w-[600px] h-[520px] rounded-full bg-[#3A3A3A] opacity-30 blur-[140px]"></div>
+    <div class="absolute bottom-12 left-1/3 w-[560px] h-[420px] rounded-full bg-[#454545] opacity-35 blur-[130px]"></div>
   </div>
 
-  <section id="about">
-    <div class="container">
-      <h2 data-i18n="about_heading">About</h2>
-      <p data-i18n="about_text">Computer Engineering student at Istanbul Beykent University, building full-stack web platforms and automation systems. I focus on solving real business problems — from guest check-in systems to AI-powered inventory tools. My internship at Atez Yazılım gave me hands-on experience with production-grade APIs, containerized environments, and Agile workflows.</p>
-    </div>
-  </section>
+  <div id="page-wrap" class="min-h-screen flex flex-col pb-24">
 
-  <section id="skills">
-    <div class="container">
-      <h2 data-i18n="skills_heading">Skills</h2>
-      <div class="skills-grid">
-        <div class="skill-group">
-          <h3 data-i18n="skills_languages">Languages</h3>
-          <div class="tags">
-            <span>C++</span>
-            <span>Python</span>
-            <span>JavaScript</span>
-            <span>TypeScript</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3 data-i18n="skills_web">Web &amp; Database</h3>
-          <div class="tags">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>SQL</span>
-            <span>Node.js</span>
-            <span>PostgreSQL</span>
-            <span>SQLite</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3 data-i18n="skills_tools">Tools</h3>
-          <div class="tags">
-            <span>Git</span>
-            <span>GitHub</span>
-            <span>Docker</span>
-            <span>Figma</span>
-            <span>Jira</span>
+    <!-- Clean Architectural Header -->
+    <header class="sticky top-0 z-30 arch-nav">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-3"><a href="#top" class="flex items-baseline gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ios-ink rounded-sm">
+          <span class="font-headline text-headline-md text-ios-ink">Kutay Necdet Şen</span>
+          <span class="hidden sm:inline font-mono text-mono-sm text-ios-ink-secondary">/ İstanbul</span>
+        </a><a href="about.html" class="about-nav font-label text-label-md text-ios-ink-secondary hover:text-ios-ink border-l border-ios-border pl-3" ><span class="about-nav-label-full" data-i18n="about_heading">Kutay Necdet Şen kimdir?</span><span class="about-nav-label-short" data-i18n="about_heading_short">Kimdir?</span></a></div>
+
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-gutter-md">
+          <a href="#projects" class="font-label text-label-lg text-ios-ink-secondary hover:text-ios-ink transition-colors duration-150" data-i18n="nav_projects">Projeler</a>
+          <a href="#experience" class="font-label text-label-lg text-ios-ink-secondary hover:text-ios-ink transition-colors duration-150" data-i18n="nav_experience">Deneyim</a>
+          <a href="#skills" class="font-label text-label-lg text-ios-ink-secondary hover:text-ios-ink transition-colors duration-150" data-i18n="nav_skills">Yetkinlikler</a>
+          <a href="#contact" class="font-label text-label-lg text-ios-ink-secondary hover:text-ios-ink transition-colors duration-150" data-i18n="nav_contact">İletişim</a>
+        </nav>
+
+        <!-- Segmented Control Language Switcher -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="inline-flex items-center rounded-full bg-ios-pill p-1 border border-ios-border" role="group" aria-label="Language switch">
+            <button id="lang-tr" type="button" onclick="setLang('tr')" class="px-3 py-1 rounded-full font-mono text-mono-sm bg-white text-[#080808] font-semibold shadow-sm transition-all duration-150" aria-pressed="true">TR</button>
+            <button id="lang-en" type="button" onclick="setLang('en')" class="px-3 py-1 rounded-full font-mono text-mono-sm text-ios-ink-secondary hover:text-ios-ink transition-all duration-150" aria-pressed="false">EN</button>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <section id="experience">
-    <div class="container">
-      <h2 data-i18n="experience_heading">Experience</h2>
-    </div>
-    <div class="roadmap-section-wrap">
-      <div class="roadmap-wrapper">
+    <main id="top" class="flex-1">
+      <!-- Clean Architectural Intro Section (No Frosted Glass) -->
+      <section class="max-w-6xl mx-auto px-gutter-lg pt-section pb-section border-b border-ios-border">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left Column: Availability, Bio & CTAs -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg items-start">
+            <button type="button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="arch-pill inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full text-ios-ink hover:border-ios-border-strong transition-colors duration-150">
+              <span class="w-2 h-2 rounded-full bg-[#34D399]" aria-hidden="true"></span>
+              <span class="font-label text-label-md" data-i18n="hero_badge">Staj ve Mühendislik Rollerine Açık</span>
+            </button>
 
-        <!-- Marka Göstergeleri -->
-        <div class="roadmap-legend">
-          <div class="legend-item" data-target="lane-beykent">
-            <span class="brand-swatch" style="border:1.5px solid #FDB813;box-shadow:0 0 12px rgba(253,184,19,0.45);">
-              <img src="https://www.beykent.edu.tr/images/default-source/kurumsal-kimlik/bu-logo-ena344a390f0204b15b4ef275c524f2503.png?sfvrsn=3d0504fe_12" alt="Beykent University" onerror="this.onerror=null;this.src='https://placehold.co/60x60/FDB813/002B5B?text=BU';" />
-            </span>
-            <span>Beykent University</span>
-          </div>
-          <div class="legend-item" data-target="lane-decathlon">
-            <span class="brand-swatch" style="border:1.5px solid #3643BA;box-shadow:0 0 12px rgba(54,67,186,0.55);">
-              <img src="https://www.decathlon.com.tr/apple-icon.png?18b0e71a595d3137" alt="Decathlon" onerror="this.onerror=null;this.src='https://placehold.co/60x60/3643BA/FFFFFF?text=D';" />
-            </span>
-            <span>Decathlon</span>
-          </div>
-          <div class="legend-item" data-target="lane-atez">
-            <span class="brand-swatch" style="border:1.5px solid #E8EEF5;box-shadow:0 0 12px rgba(232,238,245,0.35);background:#0f172a;">
-              <img src="https://image.dha.com.tr/i/dha/75/1200x675/68d4e001d500d97442a55d4e.jpg" alt="Atez" onerror="this.onerror=null;this.src='https://placehold.co/60x60/1E293B/E8EEF5?text=A';" />
-            </span>
-            <span>Atez Software Technologies</span>
-          </div>
-        </div>
+            <p data-i18n="hero_bio" class="font-body text-body-lg text-ios-ink max-w-prose text-pretty">
+              İstanbul Beykent Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Gece hayatı operasyonlarından yapay zekâ destekli envanter eşleştirmeye kadar sahada çalışan, üretime hazır yazılımlar kuruyorum.
+            </p>
 
-        <!-- Yatay Paralel SVG Yol Haritası -->
-        <div class="svg-scroll-container">
-          <svg id="parallelRoadmap" class="roadmap-svg" width="1100" height="440" viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="grad-beykent" gradientUnits="userSpaceOnUse" x1="110" y1="0" x2="965" y2="0">
-                <stop offset="0%" stop-color="#FDB813" />
-                <stop offset="50%" stop-color="#F5A623" />
-                <stop offset="100%" stop-color="#FDB813" />
-              </linearGradient>
-              <linearGradient id="grad-decathlon" gradientUnits="userSpaceOnUse" x1="320" y1="0" x2="965" y2="0">
-                <stop offset="0%" stop-color="#0082C3" />
-                <stop offset="40%" stop-color="#3643BA" />
-                <stop offset="100%" stop-color="#3643BA" />
-              </linearGradient>
-              <linearGradient id="grad-atez" gradientUnits="userSpaceOnUse" x1="720" y1="0" x2="810" y2="0">
-                <stop offset="0%" stop-color="#FFFFFF" />
-                <stop offset="100%" stop-color="#E8EEF5" />
-              </linearGradient>
-            </defs>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="about.html" class="arch-pill inline-flex items-center h-10 px-4 rounded-full font-label text-label-lg" data-i18n="nav_about">Hakkımda</a>
+              <a href="#contact" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-5 rounded-full bg-white text-[#080808] hover:bg-neutral-200 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808]">
+                <span class="font-label text-label-lg" data-i18n="hero_cta_primary">İletişime Geç</span>
+              </a>
 
-            <!-- Dikey Zaman Kılavuz Çizgileri -->
-            <g class="time-grid">
-              <line x1="110" y1="60" x2="110" y2="375" class="time-grid-line" />
-              <text x="110" y="402" text-anchor="middle" class="time-axis-label">SEP 2022</text>
-              <line x1="320" y1="60" x2="320" y2="375" class="time-grid-line" />
-              <text x="320" y="402" text-anchor="middle" class="time-axis-label">JUN 2023</text>
-              <line x1="720" y1="60" x2="720" y2="375" class="time-grid-line" />
-              <text x="720" y="402" text-anchor="middle" class="time-axis-label">JUL 2025</text>
-              <line x1="810" y1="60" x2="810" y2="375" class="time-grid-line" />
-              <text x="810" y="402" text-anchor="middle" class="time-axis-label">AUG 2025</text>
-              <line x1="965" y1="60" x2="965" y2="375" class="time-grid-line" />
-              <text x="965" y="402" text-anchor="middle" class="time-axis-label">NOV 2026</text>
-            </g>
-
-            <!-- Şerit 1: Beykent University (Sep 2022 – Present) -->
-            <g id="lane-beykent" class="lane-group"
-               data-title="Beykent University"
-               data-role="Lisans Eğitimi (Bilgisayar Mühendisliği)"
-               data-period="Eylül 2022 – Günümüz (Kasım 2026)"
-               data-color="#FDB813">
-              <path class="road-base road-beykent" stroke="url(#grad-beykent)"
-                d="M 110 185 C 250 115,395 115,537.5 185 C 680 255,825 255,965 185" />
-              <path class="road-dash" stroke="#002B5B" opacity="0.65"
-                d="M 110 185 C 250 115,395 115,537.5 185 C 680 255,825 255,965 185" />
-              <circle cx="110" cy="185" r="13" fill="#FDB813" class="node-circle" />
-              <circle cx="110" cy="185" r="4.5" fill="#002B5B" pointer-events="none" />
-              <line x1="110" y1="172" x2="110" y2="128" stroke="#FDB813" stroke-width="1.5" opacity="0.75" />
-              <foreignObject x="16" y="74" width="212" height="54">
-                <div xmlns="http://www.w3.org/1999/xhtml" class="flex items-center gap-2.5 bg-[#0f1624]/95 border border-[#FDB813]/50 rounded-full px-2.5 py-1.5 shadow-lg">
-                  <div class="w-9 h-9 rounded-full bg-white flex-shrink-0 overflow-hidden border border-[#FDB813] flex items-center justify-center">
-                    <img src="https://www.beykent.edu.tr/images/default-source/kurumsal-kimlik/bu-logo-ena344a390f0204b15b4ef275c524f2503.png?sfvrsn=3d0504fe_12" alt="Beykent University" class="w-full h-full object-contain p-0.5" onerror="this.onerror=null;this.src='https://placehold.co/60x60/FDB813/002B5B?text=BU';" />
-                  </div>
-                  <div class="leading-tight pr-2">
-                    <div class="text-[12.5px] font-bold text-[#FDB813] whitespace-nowrap">Beykent University</div>
-                    <div class="text-[10.5px] font-medium text-slate-400">Sep 2022 • B.Sc.</div>
-                  </div>
-                </div>
-              </foreignObject>
-              <circle cx="320" cy="133" r="5.5" fill="#002B5B" stroke="#FDB813" stroke-width="2.5" />
-              <circle cx="537.5" cy="185" r="5.5" fill="#002B5B" stroke="#FDB813" stroke-width="2.5" />
-              <circle cx="720" cy="234" r="5.5" fill="#002B5B" stroke="#FDB813" stroke-width="2.5" />
-              <circle cx="965" cy="185" r="13" fill="#FDB813" class="node-circle road-beykent" />
-              <circle cx="965" cy="185" r="4.5" fill="#002B5B" pointer-events="none" />
-            </g>
-
-            <!-- Şerit 2: Decathlon (Jun 2023 – Present) -->
-            <g id="lane-decathlon" class="lane-group"
-               data-title="Decathlon"
-               data-role="Sales Advisor / Spor Lideri"
-               data-period="Haziran 2023 – Günümüz (Kasım 2026)"
-               data-color="#3643BA">
-              <path class="road-base road-decathlon" stroke="url(#grad-decathlon)"
-                d="M 320 161 C 392 156,465 178,537.5 213 C 680 283,825 283,965 213" />
-              <path class="road-dash" stroke="#FFFFFF" opacity="0.55"
-                d="M 320 161 C 392 156,465 178,537.5 213 C 680 283,825 283,965 213" />
-              <circle cx="320" cy="161" r="13" fill="#3643BA" class="node-circle" />
-              <line x1="320" y1="148" x2="320" y2="104" stroke="#3643BA" stroke-width="1.5" opacity="0.85" />
-              <foreignObject x="242" y="50" width="166" height="54">
-                <div xmlns="http://www.w3.org/1999/xhtml" class="flex items-center gap-2.5 bg-[#0f1624]/95 border border-[#3643BA]/70 rounded-full px-2.5 py-1.5 shadow-lg">
-                  <div class="w-9 h-9 rounded-full bg-[#3643BA] flex-shrink-0 overflow-hidden border border-blue-400/50 flex items-center justify-center">
-                    <img src="https://www.decathlon.com.tr/apple-icon.png?18b0e71a595d3137" alt="Decathlon" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/3643BA/FFFFFF?text=D';" />
-                  </div>
-                  <div class="leading-tight pr-2">
-                    <div class="text-[12.5px] font-bold text-[#60A5FA] whitespace-nowrap">Decathlon</div>
-                    <div class="text-[10.5px] font-medium text-slate-400">Jun 2023</div>
-                  </div>
-                </div>
-              </foreignObject>
-              <circle cx="537.5" cy="213" r="5.5" fill="#0b0f17" stroke="#3643BA" stroke-width="2.5" />
-              <circle cx="720" cy="262" r="5.5" fill="#0b0f17" stroke="#3643BA" stroke-width="2.5" />
-              <circle cx="965" cy="213" r="13" fill="#3643BA" class="node-circle road-decathlon" />
-            </g>
-
-            <!-- Şerit 3: Atez (Jul 2025 – Aug 2025) -->
-            <g id="lane-atez" class="lane-group"
-               data-title="Atez Software Technologies"
-               data-role="Yazılım Geliştirici Stajyeri"
-               data-period="Temmuz 2025 – Ağustos 2025"
-               data-color="#E8EEF5">
-              <path class="road-base road-atez" stroke="url(#grad-atez)"
-                d="M 720 290 C 750 294,780 294,810 290" />
-              <path class="road-dash" stroke="#1e293b" opacity="0.65"
-                d="M 720 290 C 750 294,780 294,810 290" />
-              <circle cx="720" cy="290" r="11" fill="#E8EEF5" class="node-circle" />
-              <circle cx="810" cy="290" r="11" fill="#94A3B8" class="node-circle" />
-              <line x1="720" y1="301" x2="720" y2="322" stroke="#E8EEF5" stroke-width="1.5" opacity="0.75" />
-              <foreignObject x="642" y="322" width="166" height="54">
-                <div xmlns="http://www.w3.org/1999/xhtml" class="flex items-center gap-2.5 bg-[#0f1624]/95 border border-[#E8EEF5]/40 rounded-full px-2.5 py-1.5 shadow-lg">
-                  <div class="w-9 h-9 rounded-full bg-slate-900 flex-shrink-0 overflow-hidden border border-[#E8EEF5]/50 flex items-center justify-center">
-                    <img src="https://image.dha.com.tr/i/dha/75/1200x675/68d4e001d500d97442a55d4e.jpg" alt="Atez" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/1E293B/E8EEF5?text=A';" />
-                  </div>
-                  <div class="leading-tight pr-2">
-                    <div class="text-[12.5px] font-bold text-[#E8EEF5] whitespace-nowrap">Atez</div>
-                    <div class="text-[10.5px] font-medium text-slate-400">Jul – Aug 2025</div>
-                  </div>
-                </div>
-              </foreignObject>
-            </g>
-
-            <!-- Sağ "Present" Kapsülü -->
-            <g transform="translate(1038, 199)">
-              <rect x="-46" y="-26" width="92" height="52" rx="16" fill="#131a29" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
-              <text x="0" y="-3" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Present</text>
-              <text x="0" y="13" text-anchor="middle" fill="#7c8594" font-size="11">Nov 2026</text>
-            </g>
-          </svg>
-        </div>
-
-        <!-- Etkileşimli Detay Çubuğu -->
-        <div id="detailCard" class="detail-card">
-          <div class="flex items-center gap-3">
-            <span id="detailDot" class="w-3 h-3 rounded-full" style="background:#FDB813;box-shadow:0 0 10px #FDB813;"></span>
-            <div>
-              <div id="detailTitle" class="text-sm font-bold text-white">Paralel Kariyer &amp; Akademik Yolculuk</div>
-              <div id="detailRole" class="text-xs text-slate-400">Detayları görmek için şeritlerin veya marka etiketlerinin üzerine gelin</div>
+              <a href="https://github.com/007Kutay" target="_blank" rel="noopener noreferrer" class="arch-pill inline-flex items-center justify-center gap-gutter-sm h-10 px-5 rounded-full text-ios-ink hover:bg-white/10 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808]">
+                <span class="font-label text-label-lg" data-i18n="hero_cta_secondary">GitHub Profilim</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+              </a>
             </div>
           </div>
-          <div id="detailPeriod" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/5 text-slate-300 border border-white/10">
-            Sep 2022 – Nov 2026
+
+          <!-- Right Column: Clean Matte Engineering Dossier Card -->
+          <aside class="lg:col-span-5 w-full">
+            <article class="arch-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-ios-border">
+                <h2 class="font-title text-title-md text-ios-ink" data-i18n="dossier_title">Mühendislik Özeti</h2>
+                <span class="font-mono text-mono-sm text-ios-ink-secondary tabular-nums">2022 — 2026</span>
+              </header>
+
+              <dl class="flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <dt class="font-mono text-mono-sm text-ios-ink-tertiary" data-i18n="dossier_edu_label">Eğitim</dt>
+                  <dd class="font-body text-body-md text-ios-ink" data-i18n="dossier_edu_val">İstanbul Beykent Üniversitesi · Bilgisayar Mühendisliği</dd>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <dt class="font-mono text-mono-sm text-ios-ink-tertiary" data-i18n="dossier_intern_label">Son Staj</dt>
+                  <dd class="font-body text-body-md text-ios-ink" data-i18n="dossier_intern_val">Atez Yazılım Teknolojileri · Yazılım Stajyeri (2025)</dd>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <dt class="font-mono text-mono-sm text-ios-ink-tertiary" data-i18n="dossier_focus_label">Odak Alanları</dt>
+                  <dd class="font-body text-body-md text-ios-ink" data-i18n="dossier_focus_val">Full-Stack Web, REST API, Görüntü İşleme & Otomasyon</dd>
+                </div>
+              </dl>
+
+              <footer class="pt-gutter-md border-t border-ios-border grid grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-headline text-headline-md text-ios-ink tabular-nums">4+</span>
+                  <span class="font-mono text-mono-sm text-ios-ink-secondary" data-i18n="stat_projects">Canlı Proje</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-headline text-headline-md text-ios-ink tabular-nums">153</span>
+                  <span class="font-mono text-mono-sm text-ios-ink-secondary" data-i18n="stat_bench">LLM Testi</span>
+                </div>
+              </footer>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Clean Architectural Projects Section (No Frosted Glass) -->
+      
+      <section id="projects" class="max-w-6xl mx-auto px-gutter-lg py-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-ios-ink" data-i18n="projects_heading">Projeler</h2>
+            <p class="font-body text-body-md text-ios-ink-secondary" data-i18n="projects_sub">Üretim ortamında çalışan sistemler, yapay zekâ boru hatları ve açık kaynak değerlendirme araçları.</p>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter projects">
+            <button type="button" data-filter="all" onclick="filterProjects('all')" aria-pressed="true" class="filter-btn inline-flex items-center px-3.5 py-1.5 rounded-full bg-white text-[#080808] font-semibold transition-colors duration-150">
+              <span class="font-label text-label-md" data-i18n="filter_all">Tümü (4)</span>
+            </button>
+            <button type="button" data-filter="fullstack" onclick="filterProjects('fullstack')" aria-pressed="false" class="filter-btn arch-pill inline-flex items-center px-3.5 py-1.5 rounded-full text-ios-ink hover:border-ios-border-strong transition-colors duration-150">
+              <span class="font-label text-label-md" data-i18n="filter_fs">Full-Stack</span>
+            </button>
+            <button type="button" data-filter="ai" onclick="filterProjects('ai')" aria-pressed="false" class="filter-btn arch-pill inline-flex items-center px-3.5 py-1.5 rounded-full text-ios-ink hover:border-ios-border-strong transition-colors duration-150">
+              <span class="font-label text-label-md" data-i18n="filter_ai">Yapay Zekâ</span>
+            </button>
           </div>
         </div>
 
+        <!-- 2-Column Matte Architectural Project Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Featured Flagship Card -->
+          <article data-category="fullstack" class="project-card arch-card arch-card-interactive md:col-span-2 rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+              <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-md">
+                  <span class="px-2.5 py-0.5 rounded-full bg-ios-pill font-mono text-mono-sm text-ios-ink" data-i18n="p1_badge">ÖNE ÇIKAN ÜRÜN</span>
+                  <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums">2026</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-ios-ink">Flux-door</h3>
+                <p class="font-body text-body-lg text-ios-ink-secondary max-w-prose text-pretty" data-i18n="p1_desc">
+                  Gece kulüpleri için misafir ve PR operasyon yönetim platformu. Mobil öncelikli kapı kontrol paneli, güvenlik yapılandırmaları ve GitHub CI/CD otomasyonu ile canlı VPS üzerinde çalışıyor.
+                </p>
+              </div>
+
+              <div class="lg:col-span-4 arch-subpanel rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-ios-ink-tertiary" data-i18n="p1_arch_label">Mimari Notlar</span>
+                <p class="font-body text-body-sm text-ios-ink text-balance" data-i18n="p1_arch_1">• Mobil kapı giriş doğrulama ve anlık kapasite takibi</p>
+                <p class="font-body text-body-sm text-ios-ink text-balance" data-i18n="p1_arch_2">• VPS üzerinde sertleştirilmiş dağıtım ve otomatik CI/CD</p>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-ios-border flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Node.js</span>
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Express</span>
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">SQLite</span>
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">JavaScript</span>
+              </div>
+
+              <a href="https://flux-door.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-ios-ink hover:text-ios-ink-secondary transition-colors duration-150">
+                <span data-i18n="p_live">Canlı Görüntüle</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Secondary Card 1: Visual Product Recognition -->
+          <article data-category="ai" class="project-card arch-card arch-card-interactive h-full rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-gutter-xs sm:gap-gutter-md">
+                <h3 class="font-title text-title-lg text-ios-ink">Visual Product Recognition</h3>
+                <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums shrink-0">2025 — 2026</span>
+              </header>
+              <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="p2_desc">
+                Envanter eşleştirme için uçtan uca yapay zekâ boru hattı. Ürün görsellerini nesne tespiti için YOLO, metin çıkarımı için EasyOCR, Hugging Face NER ve TF-IDF benzerlik analiziyle işler.
+              </p>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-ios-border flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Python</span>
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">YOLO</span>
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Streamlit</span>
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">SQLite</span>
+              </div>
+
+              <a href="https://github.com/007Kutay" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-ios-ink hover:text-ios-ink-secondary transition-colors duration-150">
+                <span data-i18n="p_github">GitHub'da İncele</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Secondary Card 2: Skibase -->
+          <article data-category="fullstack" class="project-card arch-card arch-card-interactive h-full rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <h3 class="font-title text-title-lg text-ios-ink">Skibase</h3>
+                <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums">2026</span>
+              </header>
+              <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="p3_desc">
+                Türkiye'nin başlıca kayak merkezleri için gerçek zamanlı pist ve hava durumu paneli. Mağaza içi satış danışmanları için 5 günlük tahmin, kar kalınlığı ve ekipman önerileri sunar.
+              </p>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-ios-border flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">React</span>
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Vite</span>
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Tailwind CSS</span>
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Vercel</span>
+              </div>
+
+              <a href="https://github.com/007Kutay/skibase" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-ios-ink hover:text-ios-ink-secondary transition-colors duration-150">
+                <span data-i18n="p_github">GitHub'da İncele</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Full-Width Benchmark Spotlight Card: DD Benchmark -->
+          <article data-category="ai" class="project-card arch-card arch-card-interactive md:col-span-2 rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs max-w-prose">
+                <div class="flex items-center gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-ios-ink">DD Benchmark</h3>
+                  <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums">2026</span>
+                </div>
+                <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="p4_desc">
+                  153 diferansiyel denklem sorusundan oluşan, 10 farklı dil modelini kıyaslayan kapsamlı değerlendirme seti; en yüksek başarı oranı %98 (gpt-oss-120b).
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-headline text-headline-md text-ios-ink tabular-nums">98%</span>
+                  <span class="font-mono text-mono-sm text-ios-ink-secondary" data-i18n="p4_metric">En Yüksek Skor</span>
+                </div>
+
+                <a href="https://007kutay.github.io/dd-benchmark.html" target="_blank" rel="noopener noreferrer" class="arch-pill inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full font-label text-label-lg text-ios-ink hover:bg-white/10 transition-colors duration-150">
+                  <span data-i18n="p_details">Detayları Gör</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- DEDICATED FROSTED GLASS TEMPLATE 1: Experience & Education -->
+      <section id="experience" class="max-w-6xl mx-auto px-gutter-lg py-gutter-lg">
+        <div class="frosted-template rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+            <div class="lg:col-span-4 flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-ios-ink" data-i18n="exp_heading">Deneyim & Eğitim</h2>
+              <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="exp_sub">
+                Üretim ortamında API geliştirme, saha satış danışmanlığı ve mühendislik eğitiminin paralel ilerleyişi.
+              </p>
+            </div>
+
+            <div class="lg:col-span-8 flex flex-col divide-y divide-ios-border border-t border-b border-ios-border">
+              <!-- Row 1: Atez -->
+              <div class="py-gutter-lg grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center">
+                <span class="sm:col-span-3 font-mono text-mono-sm text-ios-ink-tertiary tabular-nums" data-i18n="exp1_date">Tem — Ağu 2025</span>
+                <div class="sm:col-span-9 flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-ios-ink">Atez Software Technologies</h3>
+                    <span class="font-mono text-mono-sm text-ios-ink" data-i18n="exp1_role">Yazılım Mühendisliği Stajyeri</span>
+                  </div>
+                  <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="exp1_desc">
+                    Üretim seviyesinde REST API'ler, Docker konteyner ortamları ve Agile sprint iş akışları üzerinde uygulamalı geliştirme deneyimi.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Row 2: Decathlon -->
+              <div class="py-gutter-lg grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center">
+                <span class="sm:col-span-3 font-mono text-mono-sm text-ios-ink-tertiary tabular-nums" data-i18n="exp2_date">Haz 2023 — Güncel</span>
+                <div class="sm:col-span-9 flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-ios-ink">Decathlon</h3>
+                    <span class="font-mono text-mono-sm text-ios-ink-secondary" data-i18n="exp2_role">Spor Danışmanı (Yarı Zamanlı)</span>
+                  </div>
+                  <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="exp2_desc">
+                    Üniversite eğitimiyle paralel olarak teknik spor ekipmanı danışmanlığı ve saha müşteri operasyonları; Skibase projesine doğrudan ilham veren saha tecrübesi.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Row 3: Beykent University -->
+              <div class="py-gutter-lg grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center">
+                <span class="sm:col-span-3 font-mono text-mono-sm text-ios-ink-tertiary tabular-nums" data-i18n="exp3_date">Eyl 2022 — Kas 2026</span>
+                <div class="sm:col-span-9 flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-ios-ink">İstanbul Beykent Üniversitesi</h3>
+                    <span class="font-mono text-mono-sm text-ios-ink-secondary" data-i18n="exp3_role">Lisans · Bilgisayar Mühendisliği</span>
+                  </div>
+                  <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="exp3_desc">
+                    Algoritmalar, veri tabanı sistemleri, yazılım mimarisi ve uygulamalı yapay zekâ alanlarında mühendislik eğitimi.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inner Subpanel for Parallel Career & Academic Roadmap -->
+          <div class="frosted-inner-surface rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" data-lane="lane-beykent" data-brand="#FFE600" onclick="highlightLane('lane-beykent')" class="roadmap-legend frosted-chip inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full  transition-all duration-150">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background:#FFE600" aria-hidden="true"></span>
+                  <span class="font-label text-label-md text-ios-ink">Beykent University</span>
+                </button>
+                <button type="button" data-lane="lane-decathlon" data-brand="#3643BA" onclick="highlightLane('lane-decathlon')" class="roadmap-legend frosted-chip inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full  transition-all duration-150">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background:#3643BA" aria-hidden="true"></span>
+                  <span class="font-label text-label-md text-ios-ink">Decathlon</span>
+                </button>
+                <button type="button" data-lane="lane-atez" data-brand="#2583B8" onclick="highlightLane('lane-atez')" class="roadmap-legend frosted-chip inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full  transition-all duration-150">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background:#2583B8" aria-hidden="true"></span>
+                  <span class="font-label text-label-md text-ios-ink">Atez Software Technologies</span>
+                </button>
+              </div>
+              <button type="button" onclick="highlightLane(null)" class="font-mono text-mono-sm text-ios-ink-secondary hover:text-ios-ink transition-colors duration-150" data-i18n="roadmap_reset">Tümünü Göster</button>
+            </div>
+
+            <div class="w-full overflow-x-auto">
+              <!-- Brand references: Beykent official CMYK guide (yellow approximate RGB); Decathlon Brandfetch #3643BA; ATEZ blue approximate from company presentation. -->
+              <svg id="parallelRoadmap" class="w-full min-w-[760px] h-auto block" viewBox="0 0 1100 390" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Parallel Career and Academic Roadmap">
+                <defs>
+                  
+                  <linearGradient id="grad-beykent" gradientUnits="userSpaceOnUse" x1="110" y1="0" x2="965" y2="0">
+                    <stop offset="0%" stop-color="#FFE600"></stop>
+                    <stop offset="55%" stop-color="#FFE600"></stop>
+                    <stop offset="100%" stop-color="#FFE600"></stop>
+                  </linearGradient>
+                  
+                  <linearGradient id="grad-decathlon" gradientUnits="userSpaceOnUse" x1="320" y1="0" x2="965" y2="0">
+                    <stop offset="0%" stop-color="#3643BA"></stop>
+                    <stop offset="50%" stop-color="#3643BA"></stop>
+                    <stop offset="100%" stop-color="#3643BA"></stop>
+                  </linearGradient>
+                  
+                  <linearGradient id="grad-atez" gradientUnits="userSpaceOnUse" x1="720" y1="0" x2="810" y2="0">
+                    <stop offset="0%" stop-color="#2583B8"></stop>
+                    <stop offset="100%" stop-color="#2583B8"></stop>
+                  </linearGradient>
+                </defs>
+
+                
+                <g stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="4 4">
+                  <line x1="110" y1="44" x2="110" y2="335"></line>
+                  <line x1="320" y1="44" x2="320" y2="335"></line>
+                  <line x1="720" y1="44" x2="720" y2="335"></line>
+                  <line x1="810" y1="44" x2="810" y2="335"></line>
+                  <line x1="965" y1="44" x2="965" y2="335"></line>
+                </g>
+                <g fill="#A3A3A3" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+                  <text x="110" y="362">SEP 2022</text>
+                  <text x="320" y="362">JUN 2023</text>
+                  <text x="720" y="362">JUL 2025</text>
+                  <text x="810" y="362">AUG 2025</text>
+                  <text x="965" y="362">NOV 2026</text>
+                </g>
+
+                
+                <g id="lane-beykent" class="roadmap-lane cursor-pointer transition-opacity duration-150" onclick="highlightLane('lane-beykent')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();highlightLane('lane-beykent')}">
+                  <path d="M 110 175 C 250 105,395 105,537.5 175 C 680 245,825 245,965 175" fill="none" stroke="url(#grad-beykent)" stroke-width="10" stroke-linecap="round"></path>
+                  <path d="M 110 175 C 250 105,395 105,537.5 175 C 680 245,825 245,965 175" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.45"></path>
+                  <circle cx="110" cy="175" r="10" fill="#FFE600"></circle>
+                  <circle cx="110" cy="175" r="4" fill="#FFE600"></circle>
+                  <line x1="110" y1="165" x2="110" y2="118" stroke="#FFE600" stroke-width="1.75" opacity="0.85"></line>
+                  <rect x="28" y="64" width="190" height="52" rx="26" fill="rgba(20, 20, 20, 0.92)" stroke="#FFE600" stroke-width="1.35"></rect>
+                  <circle cx="54" cy="90" r="16" fill="#FFE600" stroke="#FFE600" stroke-width="1.5"></circle>
+                  <text x="54" y="94" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">BU</text>
+                  <text x="78" y="86" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Beykent University</text>
+                  <text x="78" y="103" fill="#FFE600" font-family="system-ui, sans-serif" font-size="11" font-weight="500">Sep 2022 · B.Sc.</text>
+                  <circle cx="965" cy="175" r="10" fill="#FFE600"></circle>
+                  <circle cx="965" cy="175" r="4" fill="#FFE600"></circle>
+                </g>
+
+                
+                <g id="lane-decathlon" class="roadmap-lane cursor-pointer transition-opacity duration-150" onclick="highlightLane('lane-decathlon')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();highlightLane('lane-decathlon')}">
+                  <path d="M 320 151 C 392 146,465 168,537.5 203 C 680 273,825 273,965 203" fill="none" stroke="url(#grad-decathlon)" stroke-width="10" stroke-linecap="round"></path>
+                  <path d="M 320 151 C 392 146,465 168,537.5 203 C 680 273,825 273,965 203" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.45"></path>
+                  <circle cx="320" cy="151" r="10" fill="#3643BA"></circle>
+                  <circle cx="320" cy="151" r="4" fill="#FFFFFF"></circle>
+                  <line x1="320" y1="141" x2="320" y2="94" stroke="#3643BA" stroke-width="1.75" opacity="0.85"></line>
+                  <rect x="242" y="40" width="160" height="52" rx="26" fill="rgba(20, 20, 20, 0.92)" stroke="#3643BA" stroke-width="1.35"></rect>
+                  <circle cx="268" cy="66" r="16" fill="#3643BA" stroke="#8290F0" stroke-width="1.25"></circle>
+                  <text x="268" y="70" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">D</text>
+                  <text x="292" y="62" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Decathlon</text>
+                  <text x="292" y="79" fill="#AAB5FF" font-family="system-ui, sans-serif" font-size="11" font-weight="500">Jun 2023</text>
+                  <circle cx="965" cy="203" r="10" fill="#3643BA"></circle>
+                  <circle cx="965" cy="203" r="4" fill="#FFFFFF"></circle>
+                </g>
+
+                
+                <g id="lane-atez" class="roadmap-lane cursor-pointer transition-opacity duration-150" onclick="highlightLane('lane-atez')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();highlightLane('lane-atez')}">
+                  <path d="M 720 264 C 750 282,780 282,810 264" fill="none" stroke="url(#grad-atez)" stroke-width="9" stroke-linecap="round"></path>
+                  <circle cx="720" cy="264" r="8" fill="#2583B8"></circle>
+                  <circle cx="720" cy="264" r="3" fill="#FFFFFF"></circle>
+                  <circle cx="810" cy="264" r="8" fill="#2583B8"></circle>
+                  <circle cx="810" cy="264" r="3" fill="#FFFFFF"></circle>
+                  <line x1="765" y1="277" x2="765" y2="296" stroke="#2583B8" stroke-width="1.75" opacity="0.85"></line>
+                  <rect x="640" y="294" width="250" height="46" rx="23" fill="rgba(20, 20, 20, 0.92)" stroke="#2583B8" stroke-width="1.35"></rect>
+                  <circle cx="664" cy="317" r="14" fill="#2583B8" stroke="#8BC7E8" stroke-width="1.25"></circle>
+                  <text x="664" y="321" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">AZ</text>
+                  <text x="686" y="313" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Atez Software Technologies</text>
+                  <text x="686" y="329" fill="#8BC7E8" font-family="system-ui, sans-serif" font-size="11" font-weight="500">Jul – Aug 2025 · Intern</text>
+                </g>
+
+                
+                <rect x="986" y="166" width="94" height="46" rx="12" fill="rgba(28, 28, 28, 0.85)" stroke="rgba(255,255,255,0.16)"></rect>
+                <text x="1033" y="186" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Present</text>
+                <text x="1033" y="202" fill="#A3A3A3" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Dec 2026</text>
+              </svg>
+            </div>
+
+            <div class="pt-gutter-md border-t border-ios-border flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="roadmap-info-title" class="font-title text-title-md text-ios-ink" data-i18n="roadmap_title">Paralel Kariyer & Akademik Yolculuk</span>
+                <span id="roadmap-info-desc" class="font-body text-body-sm text-ios-ink-secondary" data-i18n="roadmap_desc">Detayları görmek için şeritlerin veya marka etiketlerinin üzerine tıklayın</span>
+              </div>
+              <span id="roadmap-info-period" class="font-mono text-mono-sm text-ios-ink-secondary tabular-nums">Eyl 2022 – Ara 2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEDICATED FROSTED GLASS TEMPLATE 2: Technical Stack / Skills -->
+      <section id="skills" class="max-w-6xl mx-auto px-gutter-lg py-gutter-lg">
+        <div class="frosted-template rounded-xl p-gutter-lg sm:p-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+            <div class="lg:col-span-4 flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-ios-ink" data-i18n="skills_heading">Yetkinlikler</h2>
+              <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="skills_sub">
+                Projelerde aktif olarak kullandığım diller, veri tabanları ve altyapı araçları.
+              </p>
+            </div>
+
+            <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+              <!-- Diller / Languages -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-start">
+                <span class="sm:col-span-3 font-mono text-mono-sm text-ios-ink-tertiary pt-2" data-i18n="skills_lang">Diller</span>
+                <div class="sm:col-span-9 flex flex-wrap gap-2.5">
+                  <!-- TypeScript -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect width="24" height="24" rx="4" fill="#3178C6"></rect>
+                      <path d="M5.5 11.2h6.2v1.7H9.5v6.6H7.6v-6.6H5.5v-1.7zm12.8 1.5c-.6-.3-1.3-.5-2-.5-.8 0-1.3.3-1.3.8 0 .5.5.7 1.6 1.1 1.6.6 2.4 1.3 2.4 2.6 0 1.6-1.3 2.7-3.3 2.7-1 0-2-.2-2.7-.6l.5-1.6c.7.4 1.4.6 2.2.6.9 0 1.4-.3 1.4-.9 0-.5-.4-.8-1.5-1.2-1.6-.6-2.4-1.3-2.4-2.5 0-1.5 1.2-2.6 3.1-2.6.9 0 1.7.2 2.4.5l-.4 1.6z" fill="#FFFFFF"></path>
+                    </svg>
+                    <span>TypeScript</span>
+                  </span>
+
+                  <!-- JavaScript -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect width="24" height="24" rx="4" fill="#F7DF1E"></rect>
+                      <path d="M10.8 16.9c0 1.8-1 2.7-2.6 2.7-1.2 0-2-.6-2.4-1.4l1.4-.9c.3.5.6.8 1.1.8.5 0 .9-.2.9-1.1v-5.7h1.6v5.6zm5.5.1c0 1.6-1.2 2.6-3.1 2.6-1.3 0-2.3-.5-2.9-1.4l1.3-1c.4.6.9 1 1.7 1 .7 0 1.2-.3 1.2-.8 0-.5-.4-.8-1.4-1.2l-.5-.2c-1.4-.6-2.2-1.3-2.2-2.7 0-1.4 1.1-2.4 2.8-2.4 1.2 0 2.1.4 2.7 1.3l-1.3.9c-.3-.5-.7-.7-1.3-.7-.6 0-1 .4-1 .8 0 .5.4.7 1.3 1.1l.5.2c1.6.6 2.2 1.3 2.2 2.5z" fill="#111827"></path>
+                    </svg>
+                    <span>JavaScript</span>
+                  </span>
+
+                  <!-- Python -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M11.9 2C7.8 2 8.1 3.8 8.1 3.8v1.9h3.9v.6H6.6S4 6 4 10.1c0 4.1 2.3 3.9 2.3 3.9h1.4v-1.9s-.1-2.3 2.2-2.3h3.8s2.1 0 2.1-2V4.2S16.1 2 11.9 2zm-2.1 1.3c.4 0 .7.3.7.7s-.3.7-.7.7-.7-.3-.7-.7.3-.7.7-.7z" fill="#3776AB"></path>
+                      <path d="M12.1 22c4.1 0 3.8-1.8 3.8-1.8v-1.9H12v-.6h5.4s2.6.3 2.6-3.8c0-4.1-2.3-3.9-2.3-3.9h-1.4v1.9s.1 2.3-2.2 2.3h-3.8s-2.1 0-2.1 2v3.6S7.9 22 12.1 22zm2.1-1.3c-.4 0-.7-.3-.7-.7s.3-.7.7-.7.7.3.7.7-.3.7-.7.7z" fill="#FFD43B"></path>
+                    </svg>
+                    <span>Python</span>
+                  </span>
+
+                  <!-- C++ -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <polygon points="12,1.5 21,6.75 21,17.25 12,22.5 3,17.25 3,6.75" fill="#00599C"></polygon>
+                      <polygon points="12,1.5 21,6.75 12,12 3,6.75" fill="#659AD2" opacity="0.55"></polygon>
+                      <path d="M11.6 14.3c-.7.7-1.6 1.1-2.6 1.1-2 0-3.5-1.5-3.5-3.4s1.5-3.4 3.5-3.4c1 0 1.9.4 2.6 1.1l-1.1 1.1c-.4-.4-.9-.6-1.5-.6-1.1 0-1.9.8-1.9 1.8s.8 1.8 1.9 1.8c.6 0 1.1-.2 1.5-.6l1.1 1.1zm3.4-2.8h.9v.9h-.9v.9h-.9v-.9h-.9v-.9h.9v-.9h.9v.9zm3.4 0h.9v.9h-.9v.9h-.9v-.9h-.9v-.9h.9v-.9h.9v.9z" fill="#FFFFFF"></path>
+                    </svg>
+                    <span>C++</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Web & Veri / Web & Data -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-start">
+                <span class="sm:col-span-3 font-mono text-mono-sm text-ios-ink-tertiary pt-2" data-i18n="skills_web">Web & Veri</span>
+                <div class="sm:col-span-9 flex flex-wrap gap-2.5">
+                  <!-- Node.js -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <polygon points="12,1.8 20.8,6.9 20.8,17.1 12,22.2 3.2,17.1 3.2,6.9" fill="#5FA04E"></polygon>
+                      <path d="M9.3 15.2V8.8l5.4 6.4V8.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                    <span>Node.js</span>
+                  </span>
+
+                  <!-- Express -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="2" y="3" width="20" height="18" rx="4" fill="rgba(255,255,255,0.12)" stroke="#CBD5E1" stroke-width="1.4"></rect>
+                      <text x="12" y="15.5" fill="#F5F5F5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">ex</text>
+                    </svg>
+                    <span>Express</span>
+                  </span>
+
+                  <!-- React -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="2.1" fill="#61DAFB"></circle>
+                      <g fill="none" stroke="#61DAFB" stroke-width="1.4">
+                        <ellipse cx="12" cy="12" rx="9.5" ry="3.8"></ellipse>
+                        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"></ellipse>
+                        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"></ellipse>
+                      </g>
+                    </svg>
+                    <span>React</span>
+                  </span>
+
+                  <!-- PostgreSQL -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 3C7.6 3 4.5 6.1 4.5 10.2c0 3.3 2 5.9 4.8 6.8v3.2c0 .9.7 1.6 1.6 1.6.8 0 1.4-.6 1.5-1.3l.3-2.6c2.7-.2 5.8-2.3 6.6-6.2.8-4-1.8-8.7-7.3-8.7z" fill="#4169E1"></path>
+                      <circle cx="9.6" cy="9.6" r="1.1" fill="#FFFFFF"></circle>
+                      <circle cx="14.4" cy="9.6" r="1.1" fill="#FFFFFF"></circle>
+                      <path d="M12 12.2v5.3" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"></path>
+                    </svg>
+                    <span>PostgreSQL</span>
+                  </span>
+
+                  <!-- SQLite -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="4" fill="#0F4C81"></rect>
+                      <path d="M17.5 6.2C13.2 7.4 9.5 11.4 8.2 17.8c2.2-2.7 4.7-4.5 7.4-5.4-1.4-.4-2.5-.4-3.4-.2 1.8-1.8 3.6-3.7 5.3-6z" fill="#5CC8FF"></path>
+                    </svg>
+                    <span>SQLite</span>
+                  </span>
+
+                  <!-- REST API -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M7 8L3 12L7 16M17 8L21 12L17 16M14 6L10 18" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                    <span>REST API</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Araçlar & AI / Tools & AI -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-start">
+                <span class="sm:col-span-3 font-mono text-mono-sm text-ios-ink-tertiary pt-2" data-i18n="skills_tools">Araçlar & AI</span>
+                <div class="sm:col-span-9 flex flex-wrap gap-2.5">
+                  <!-- Docker -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M13 5h2.2v2.2H13V5zm-2.8 0h2.2v2.2h-2.2V5zM7.4 5h2.2v2.2H7.4V5zm5.6 2.7h2.2v2.2H13V7.7zm-2.8 0h2.2v2.2h-2.2V7.7zm-2.8 0h2.2v2.2H7.4V7.7zm-2.8 0h2.2v2.2H4.6V7.7zm15.9 2.4c-.5-.3-1.5-.4-2.3-.2-.1-.9-.7-1.7-1.5-2.2l-.5-.3-.3.5c-.4.7-.5 1.7-.2 2.5-.4.2-1.1.4-2 .4H2.3c-.3 1.8.2 4.1 1.6 5.7 1.4 1.6 3.5 2.4 6.2 2.4 5.6 0 9.7-2.6 11.6-7.3.8 0 2.4 0 3.2-1.6l.2-.4-.6-.5z" fill="#2496ED"></path>
+                    </svg>
+                    <span>Docker</span>
+                  </span>
+
+                  <!-- Git & GitHub -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3.5" y="3.5" width="17" height="17" rx="3" transform="rotate(45 12 12)" fill="#F05032"></rect>
+                      <circle cx="12" cy="8.5" r="1.4" fill="#FFFFFF"></circle>
+                      <circle cx="12" cy="15.5" r="1.4" fill="#FFFFFF"></circle>
+                      <circle cx="15.2" cy="11.8" r="1.4" fill="#FFFFFF"></circle>
+                      <path d="M12 8.5v7M12 9.5l3.2 2.3" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"></path>
+                    </svg>
+                    <span>Git & GitHub</span>
+                  </span>
+
+                  <!-- Linux -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.5c-2.3 0-3.8 1.8-3.8 4.4 0 1.4-.4 2.5-1.3 4.1-.9 1.6-1.4 3.2-1.4 4.8 0 2.6 2.4 4.5 6.5 4.5s6.5-1.9 6.5-4.5c0-1.6-.5-3.2-1.4-4.8-.9-1.6-1.3-2.7-1.3-4.1 0-2.6-1.5-4.4-3.8-4.4z" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.2"></path>
+                      <ellipse cx="12" cy="14.5" rx="3.6" ry="4.4" fill="#F5F5F5"></ellipse>
+                      <circle cx="10.7" cy="6.6" r="0.8" fill="#F5F5F5"></circle>
+                      <circle cx="13.3" cy="6.6" r="0.8" fill="#F5F5F5"></circle>
+                      <path d="M10.2 8.5c1.1.8 2.5.8 3.6 0-.5 1.1-1.2 1.6-1.8 1.6s-1.3-.5-1.8-1.6z" fill="#FCC624"></path>
+                      <ellipse cx="8.6" cy="19.6" rx="2.2" ry="1.1" fill="#FCC624"></ellipse>
+                      <ellipse cx="15.4" cy="19.6" rx="2.2" ry="1.1" fill="#FCC624"></ellipse>
+                    </svg>
+                    <span>Linux</span>
+                  </span>
+
+                  <!-- YOLO -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3" stroke="#00D4FF" stroke-width="2" stroke-linecap="round"></path>
+                      <rect x="7.5" y="7.5" width="9" height="9" rx="1.5" stroke="#3B82F6" stroke-width="1.6"></rect>
+                      <circle cx="12" cy="12" r="1.8" fill="#00D4FF"></circle>
+                    </svg>
+                    <span>YOLO</span>
+                  </span>
+
+                  <!-- Figma -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8.8 2h3.2v6.5H8.8a3.25 3.25 0 0 1 0-6.5z" fill="#F24E1E"></path>
+                      <path d="M12 2h3.2a3.25 3.25 0 0 1 0 6.5H12V2z" fill="#FF7262"></path>
+                      <path d="M12 8.5h3.2a3.25 3.25 0 0 1 0 6.5H12V8.5z" fill="#1ABCFE"></path>
+                      <path d="M8.8 8.5H12V15H8.8a3.25 3.25 0 0 1 0-6.5z" fill="#A259FF"></path>
+                      <path d="M8.8 15H12v3.25A3.25 3.25 0 1 1 8.8 15z" fill="#0ACF83"></path>
+                    </svg>
+                    <span>Figma</span>
+                  </span>
+
+                  <!-- Jira -->
+                  <span class="skill-pill font-mono text-mono-md">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20.4 11.4L12.6 3.6 12 3l-5.8 5.8-2.6 2.6a.85.85 0 0 0 0 1.2l5.3 5.3L12 21l5.8-5.8.1-.1 2.5-2.5a.85.85 0 0 0 0-1.2zM12 14.7L9.3 12 12 9.3l2.7 2.7-2.7 2.7z" fill="#2684FF"></path>
+                      <path d="M12 9.3A4.5 4.5 0 0 1 12 3l-5.8 5.8 3.1 3.2L12 9.3z" fill="#0052CC"></path>
+                      <path d="M14.7 12L12 14.7A4.5 4.5 0 0 1 12 21l5.8-5.8-3.1-3.2z" fill="#4C9AFF"></path>
+                    </svg>
+                    <span>Jira</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clean Architectural Contact Section (No Frosted Glass) -->
+      <section id="contact" class="max-w-6xl mx-auto px-gutter-lg pt-gutter-xl pb-section">
+        <div class="arch-card rounded-xl p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-prose">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-ios-ink" data-i18n="contact_heading">Birlikte üretelim.</h2>
+            <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="contact_sub">
+              Yazılım mühendisliği stajları, tam zamanlı başlangıç rolleri ve teknik iş birlikleri için ulaşabilirsiniz.
+            </p>
+          </div>
+
+          <div class="flex flex-col items-start md:items-end gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <a href="mailto:kutaysen56@gmail.com" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-5 rounded-full bg-white text-[#080808] hover:bg-neutral-200 transition-colors duration-150">
+                <span class="font-mono text-mono-md font-semibold">kutaysen56@gmail.com</span>
+              </a>
+
+              <button type="button" onclick="copyEmail()" aria-label="Copy email address" class="arch-pill inline-flex items-center justify-center w-10 h-10 rounded-full text-ios-ink hover:bg-white/10 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                <span class="material-symbols-outlined text-title-md">content_copy</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-gutter-lg">
+              <a href="https://github.com/007Kutay" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-ios-ink-secondary hover:text-ios-ink transition-colors duration-150">github.com/007Kutay ↗</a>
+              <a href="https://www.linkedin.com/in/kutaynecdet%C5%9Fen/" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-ios-ink-secondary hover:text-ios-ink transition-colors duration-150">LinkedIn ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-ios-border">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <span class="font-mono text-mono-sm text-ios-ink-secondary">Kutay Necdet Şen · İstanbul, Turkey</span>
+        <span class="font-mono text-mono-sm text-ios-ink-tertiary">007kutay.github.io</span>
       </div>
+    </footer>
+
+    <!-- Floating Toast -->
+    <div id="copy-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-40 px-4 py-2.5 rounded-full bg-white text-[#080808] shadow-xl font-label text-label-md">
+      <span data-i18n="toast_copied">E-posta adresi kopyalandı</span>
     </div>
-  </section>
 
-  <section id="projects">
-    <div class="container">
-      <h2 data-i18n="projects_heading">Projects</h2>
-      <div class="projects-grid">
-
-        <div class="project-card">
-          <div class="project-top">
-            <h3>Flux-door</h3>
-            <span class="date">2026</span>
-          </div>
-          <p data-i18n="proj1_desc">Web platform and admin panel for nightclub guest and PR management. Mobile-optimized, deployed live on a VPS with security configurations and CI/CD via GitHub.</p>
-          <div class="tags">
-            <span>Node.js</span>
-            <span>Express</span>
-            <span>SQLite</span>
-            <span>JavaScript</span>
-          </div>
-          <a class="project-link" href="https://flux-door.com" target="_blank" rel="noopener" data-i18n="proj1_link">View Live ↗</a>
-        </div>
-
-        <div class="project-card">
-          <div class="project-top">
-            <h3>Visual Product Recognition</h3>
-            <span class="date">2025 – 2026</span>
-          </div>
-          <p data-i18n="proj2_desc">End-to-end AI pipeline for inventory matching. Analyzes product images using YOLO for object detection, EasyOCR for text extraction, Hugging Face NER, and TF-IDF similarity.</p>
-          <div class="tags">
-            <span>Python</span>
-            <span>YOLO</span>
-            <span>Streamlit</span>
-            <span>SQLite</span>
-          </div>
-          <a class="project-link" href="https://github.com/007Kutay" target="_blank" rel="noopener" data-i18n="proj2_link">View on GitHub ↗</a>
-        </div>
-
-        <div class="project-card">
-          <div class="project-top">
-            <h3>Skibase</h3>
-            <span class="date">2026</span>
-          </div>
-          <p data-i18n="proj3_desc">Real-time ski resort dashboard for Turkey's major slopes. Displays weather conditions, 5-day forecasts, snow depth, and equipment recommendations for in-store sales consultants.</p>
-          <div class="tags">
-            <span>React</span>
-            <span>Vite</span>
-            <span>Tailwind CSS</span>
-            <span>Vercel</span>
-          </div>
-          <a class="project-link" href="https://github.com/007Kutay/skibase" target="_blank" rel="noopener" data-i18n="proj3_link">View on GitHub ↗</a>
-        </div>
-
-        <div class="project-card">
-          <div class="project-top">
-            <h3>DD Benchmark</h3>
-            <span class="date">2026</span>
-          </div>
-          <p data-i18n="proj4_desc">153 soruluk diferansiyel denklemler benchmark'ı, 10 model, en iyi %98 (gpt-oss-120b).</p>
-          <div class="tags">
-            <span>Python</span>
-            <span>LLM Eval</span>
-            <span>Hugging Face</span>
-          </div>
-          <a class="project-link" href="dd-benchmark.html" data-i18n="proj4_link">View Details ↗</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <h2 data-i18n="contact_heading">Contact</h2>
-      <p class="contact-cta" data-i18n="contact_cta">Let's build something.</p>
-      <p data-i18n="contact_sub">Open to internship opportunities, collaborations, and interesting projects.</p>
-      <div class="contact-links">
-        <a href="mailto:kutaysen56@gmail.com">kutaysen56@gmail.com</a>
-        <a href="https://github.com/007Kutay" target="_blank" rel="noopener">github.com/007Kutay</a>
-        <a href="https://www.linkedin.com/in/kutay-necdet-%C5%9Fen" target="_blank" rel="noopener">linkedin.com/in/kutay-necdet-şen</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <p data-i18n="footer_text">Kutay Necdet Şen · İstanbul, Turkey</p>
-    </div>
-  </footer>
+  </div>
 
   <script>
     const translations = {
-      en: {
-        nav_about: "About",
-        nav_skills: "Skills",
-        nav_journey: "Journey",
-        nav_experience: "Experience",
-        nav_projects: "Projects",
-        nav_contact: "Contact",
-        nav_status: "Available",
-        hero_greeting: "Hi, I'm",
-        hero_title: "Computer Engineering Student · Full-Stack Developer",
-        hero_desc: "I build web platforms and automation systems focused on real user needs. Based in İstanbul, studying at Beykent University.",
-        hero_btn_work: "View Work",
-        hero_btn_contact: "Get in Touch",
-        stat_projects: "Projects",
-        stat_coding: "Years Coding",
-        stat_internship: "Internship",
-        about_heading: "About",
-        journey_heading: "Journey",
-        about_text: "Computer Engineering student at Istanbul Beykent University, building full-stack web platforms and automation systems. I focus on solving real business problems — from guest check-in systems to AI-powered inventory tools. My internship at Atez Yazılım gave me hands-on experience with production-grade APIs, containerized environments, and Agile workflows.",
-        skills_heading: "Skills",
-        skills_languages: "Languages",
-        skills_web: "Web & Database",
-        skills_tools: "Tools",
-        experience_heading: "Experience",
-        rm_start: "Jul 2023",
-        rm_start_sub: "Start",
-        rm_now: "Present",
-        exp1_title: "Software Engineering Intern",
-        exp1_li1: "Built RESTful APIs and database architectures using Node.js, LoopBack4, TypeScript, and PostgreSQL.",
-        exp1_li2: "Set up Docker containers and managed version control with Git/GitHub.",
-        exp1_li3: "Participated in Agile sprints using Jira, Confluence, and Slack.",
-        exp1_li4: "Designed UI/UX interfaces in Figma and joined code review sessions.",
-        exp2_title: "Sales Advisor",
-        exp2_date: "Jul 2023 – Present",
-        exp2_li1: "Analyzed customer needs and managed inventory in a fast-paced retail environment.",
-        exp2_li2: "Solved problems under pressure with cross-functional teams.",
-        projects_heading: "Projects",
-        proj1_desc: "Web platform and admin panel for nightclub guest and PR management. Mobile-optimized, deployed live on a VPS with security configurations and CI/CD via GitHub.",
-        proj1_link: "View Live ↗",
-        proj2_desc: "End-to-end AI pipeline for inventory matching. Analyzes product images using YOLO for object detection, EasyOCR for text extraction, Hugging Face NER, and TF-IDF similarity.",
-        proj2_link: "View on GitHub ↗",
-        proj3_desc: "Real-time ski resort dashboard for Turkey's major slopes. Displays weather conditions, 5-day forecasts, snow depth, and equipment recommendations for in-store sales consultants.",
-        proj3_link: "View on GitHub ↗",
-        proj4_desc: "153-question differential equations benchmark, 10 models, best 98% (gpt-oss-120b).",
-        proj4_link: "View Details ↗",
-        contact_heading: "Contact",
-        contact_cta: "Let's build something.",
-        contact_sub: "Open to internship opportunities, collaborations, and interesting projects.",
-        footer_text: "Kutay Necdet Şen · İstanbul, Turkey",
-      },
       tr: {
         nav_about: "Hakkımda",
-        nav_skills: "Yetenekler",
-        nav_journey: "Yolculuk",
-        nav_experience: "Deneyim",
+        about_heading: "Kutay Necdet Şen kimdir?",
+        about_heading_short: "Kimdir?",
+        about_bio: "Kendim hakkında bilgiler yakında burada yer alacak.",
         nav_projects: "Projeler",
+        nav_experience: "Deneyim",
+        nav_skills: "Yetkinlikler",
         nav_contact: "İletişim",
-        nav_status: "Müsait",
-        hero_greeting: "Merhaba, ben",
-        hero_title: "Bilgisayar Mühendisliği Öğrencisi · Full-Stack Developer",
-        hero_desc: "Gerçek kullanıcı ihtiyaçlarına odaklı web platformları ve otomasyon sistemleri geliştiriyorum. İstanbul'da yaşıyor, Beykent Üniversitesi'nde okuyorum.",
-        hero_btn_work: "Projelerimi Gör",
-        hero_btn_contact: "İletişime Geç",
-        stat_projects: "Proje",
-        stat_coding: "Yıl Kodlama",
-        stat_internship: "Staj",
-        about_heading: "Hakkımda",
-        journey_heading: "Yolculuk",
-        about_text: "İstanbul Beykent Üniversitesi Bilgisayar Mühendisliği öğrencisiyim; full-stack web platformları ve otomasyon sistemleri geliştiriyorum. Misafir giriş sistemlerinden yapay zeka destekli envanter araçlarına kadar gerçek iş problemlerini çözmeye odaklanıyorum. Atez Yazılım'daki stajım bana üretim ortamı API'leri, konteyner altyapısı ve Agile iş akışları konusunda uygulamalı deneyim kazandırdı.",
-        skills_heading: "Yetenekler",
-        skills_languages: "Diller",
-        skills_web: "Web & Veritabanı",
-        skills_tools: "Araçlar",
-        experience_heading: "Deneyim",
-        rm_start: "Tem 2023",
-        rm_start_sub: "Başlangıç",
-        rm_now: "Günümüz",
-        exp1_title: "Yazılım Geliştirici Stajyeri",
-        exp1_li1: "Node.js, LoopBack4, TypeScript ve PostgreSQL kullanarak RESTful API'ler ve veritabanı mimarileri geliştirdim.",
-        exp1_li2: "Docker konteynerleri kurdum ve Git/GitHub ile sürüm kontrolü yönettim.",
-        exp1_li3: "Jira, Confluence ve Slack kullanarak Agile sprint'lerine katıldım.",
-        exp1_li4: "Figma'da UI/UX arayüzleri tasarladım ve kod inceleme oturumlarına katıldım.",
-        exp2_title: "Satış Danışmanı",
-        exp2_date: "Tem 2023 – Günümüz",
-        exp2_li1: "Hızlı tempolu bir perakende ortamında müşteri ihtiyaçlarını analiz ettim ve envanteri yönettim.",
-        exp2_li2: "Çapraz fonksiyonlu ekiplerle baskı altında problem çözdüm.",
+        hero_badge: "Staj ve Mühendislik Rollerine Açık",
+        hero_bio: "İstanbul Beykent Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Gece hayatı operasyonlarından yapay zekâ destekli envanter eşleştirmeye kadar sahada çalışan, üretime hazır yazılımlar kuruyorum.",
+        hero_cta_primary: "İletişime Geç",
+        hero_cta_secondary: "GitHub Profilim",
+        dossier_title: "Mühendislik Özeti",
+        dossier_edu_label: "Eğitim",
+        dossier_edu_val: "İstanbul Beykent Üniversitesi · Bilgisayar Mühendisliği",
+        dossier_intern_label: "Son Staj",
+        dossier_intern_val: "Atez Yazılım Teknolojileri · Yazılım Stajyeri (2025)",
+        dossier_focus_label: "Odak Alanları",
+        dossier_focus_val: "Full-Stack Web, REST API, Görüntü İşleme & Otomasyon",
+        stat_projects: "Canlı Proje",
+        stat_bench: "LLM Testi",
         projects_heading: "Projeler",
-        proj1_desc: "Gece kulübü misafir ve PR yönetimi için web platformu ve admin paneli. Mobil optimize edilmiş, VPS üzerinde canlıya alınmış, güvenlik yapılandırmaları ve GitHub üzerinden CI/CD ile.",
-        proj1_link: "Canlıyı Gör ↗",
-        proj2_desc: "Envanter eşleştirme için uçtan uca yapay zeka pipeline'ı. Nesne tespiti için YOLO, metin çıkarımı için EasyOCR, Hugging Face NER ve TF-IDF benzerliği kullanarak ürün görüntülerini analiz eder.",
-        proj2_link: "GitHub'da Gör ↗",
-        proj3_desc: "Türkiye'nin büyük kayak merkezleri için gerçek zamanlı hava durumu panosu. Hava koşulları, 5 günlük tahmin, kar derinliği ve satış danışmanları için teçhizat önerileri sunar.",
-        proj3_link: "GitHub'da Gör ↗",
-        proj4_desc: "153 soruluk diferansiyel denklemler benchmark'ı, 10 model, en iyi %98 (gpt-oss-120b).",
-        proj4_link: "Detaylara Bak ↗",
-        contact_heading: "İletişim",
-        contact_cta: "Birlikte üretelim.",
-        contact_sub: "Staj fırsatlarına, iş birliklerine ve ilgi çekici projelere açığım.",
-        footer_text: "Kutay Necdet Şen · İstanbul, Türkiye",
+        projects_sub: "Üretim ortamında çalışan sistemler, yapay zekâ boru hatları ve açık kaynak değerlendirme araçları.",
+        filter_all: "Tümü (4)",
+        filter_fs: "Full-Stack",
+        filter_ai: "Yapay Zekâ",
+        p1_badge: "ÖNE ÇIKAN ÜRÜN",
+        p1_desc: "Gece kulüpleri için misafir ve PR operasyon yönetim platformu. Mobil öncelikli kapı kontrol paneli, güvenlik yapılandırmaları ve GitHub CI/CD otomasyonu ile canlı VPS üzerinde çalışıyor.",
+        p1_arch_label: "Mimari Notlar",
+        p1_arch_1: "• Mobil kapı giriş doğrulama ve anlık kapasite takibi",
+        p1_arch_2: "• VPS üzerinde sertleştirilmiş dağıtım ve otomatik CI/CD",
+        p_live: "Canlı Görüntüle",
+        p_github: "GitHub'da İncele",
+        p_details: "Detayları Gör",
+        p2_desc: "Envanter eşleştirme için uçtan uca yapay zekâ boru hattı. Ürün görsellerini nesne tespiti için YOLO, metin çıkarımı için EasyOCR, Hugging Face NER ve TF-IDF benzerlik analiziyle işler.",
+        p3_desc: "Türkiye'nin başlıca kayak merkezleri için gerçek zamanlı pist ve hava durumu paneli. Mağaza içi satış danışmanları için 5 günlük tahmin, kar kalınlığı ve ekipman önerileri sunar.",
+        p4_desc: "153 diferansiyel denklem sorusundan oluşan, 10 farklı dil modelini kıyaslayan kapsamlı değerlendirme seti; en yüksek başarı oranı %98 (gpt-oss-120b).",
+        p4_metric: "En Yüksek Skor",
+        exp_heading: "Deneyim & Eğitim",
+        exp_sub: "Üretim ortamında API geliştirme, saha satış danışmanlığı ve mühendislik eğitiminin paralel ilerleyişi.",
+        exp1_date: "Tem — Ağu 2025",
+        exp1_role: "Yazılım Mühendisliği Stajyeri",
+        exp1_desc: "Üretim seviyesinde REST API'ler, Docker konteyner ortamları ve Agile sprint iş akışları üzerinde uygulamalı geliştirme deneyimi.",
+        exp2_date: "Haz 2023 — Güncel",
+        exp2_role: "Spor Danışmanı (Yarı Zamanlı)",
+        exp2_desc: "Üniversite eğitimiyle paralel olarak teknik spor ekipmanı danışmanlığı ve saha müşteri operasyonları; Skibase projesine doğrudan ilham veren saha tecrübesi.",
+        exp3_date: "Eyl 2022 — Kas 2026",
+        exp3_role: "Lisans · Bilgisayar Mühendisliği",
+        exp3_desc: "Algoritmalar, veri tabanı sistemleri, yazılım mimarisi ve uygulamalı yapay zekâ alanlarında mühendislik eğitimi.",
+        skills_heading: "Yetkinlikler",
+        skills_sub: "Projelerde aktif olarak kullandığım diller, veri tabanları ve altyapı araçları.",
+        skills_lang: "Diller",
+        skills_web: "Web & Veri",
+        skills_tools: "Araçlar & AI",
+        contact_heading: "Birlikte üretelim.",
+        contact_sub: "Yazılım mühendisliği stajları, tam zamanlı başlangıç rolleri ve teknik iş birlikleri için ulaşabilirsiniz.",
+        roadmap_reset: "Tümünü Göster",
+        roadmap_title: "Paralel Kariyer & Akademik Yolculuk",
+        roadmap_desc: "Detayları görmek için şeritlerin veya marka etiketlerinin üzerine tıklayın",
+        toast_copied: "E-posta adresi kopyalandı"
+      },
+      en: {
+        nav_about: "About",
+        about_heading: "Who is Kutay Necdet Şen?",
+        about_heading_short: "About",
+        about_bio: "More about me coming soon.",
+        nav_projects: "Projects",
+        nav_experience: "Experience",
+        nav_skills: "Skills",
+        nav_contact: "Contact",
+        hero_badge: "Open to Internships & Engineering Roles",
+        hero_bio: "Computer Engineering student at Istanbul Beykent University. From nightclub operations to AI-powered inventory matching, I ship production-ready software grounded in real workflows.",
+        hero_cta_primary: "Get in Touch",
+        hero_cta_secondary: "GitHub Profile",
+        dossier_title: "Engineering Dossier",
+        dossier_edu_label: "Education",
+        dossier_edu_val: "Istanbul Beykent University · Computer Engineering",
+        dossier_intern_label: "Latest Internship",
+        dossier_intern_val: "Atez Software Technologies · Software Intern (2025)",
+        dossier_focus_label: "Core Focus",
+        dossier_focus_val: "Full-Stack Web, REST APIs, Computer Vision & Automation",
+        stat_projects: "Live Projects",
+        stat_bench: "LLM Eval Qs",
+        projects_heading: "Projects",
+        projects_sub: "Production web systems, computer vision pipelines, and open-source evaluation benchmarks.",
+        filter_all: "All (4)",
+        filter_fs: "Full-Stack",
+        filter_ai: "AI & ML",
+        p1_badge: "FLAGSHIP PRODUCT",
+        p1_desc: "Web platform and admin panel for nightclub guest and PR management. Mobile-optimized door check-in, deployed live on a hardened VPS with GitHub CI/CD.",
+        p1_arch_label: "Architecture Notes",
+        p1_arch_1: "• Mobile door verification & live venue capacity tracking",
+        p1_arch_2: "• Hardened VPS deployment with automated GitHub CI/CD",
+        p_live: "View Live",
+        p_github: "View on GitHub",
+        p_details: "View Details",
+        p2_desc: "End-to-end AI pipeline for inventory matching. Analyzes product images using YOLO for object detection, EasyOCR for text extraction, Hugging Face NER, and TF-IDF similarity.",
+        p3_desc: "Real-time ski resort dashboard for Turkey's major slopes. Displays weather conditions, 5-day forecasts, snow depth, and equipment recommendations for in-store consultants.",
+        p4_desc: "153-question differential equations benchmark evaluating 10 language models, with top accuracy reaching 98% (gpt-oss-120b).",
+        p4_metric: "Top Accuracy",
+        exp_heading: "Experience & Education",
+        exp_sub: "Parallel track across production API engineering, technical retail advisory, and computer science.",
+        exp1_date: "Jul — Aug 2025",
+        exp1_role: "Software Engineering Intern",
+        exp1_desc: "Hands-on engineering experience with production-grade REST APIs, containerized Docker environments, and Agile sprint workflows.",
+        exp2_date: "Jun 2023 — Present",
+        exp2_role: "Sales Consultant (Part-Time)",
+        exp2_desc: "Technical sports equipment advisory and customer operations alongside university studies—field experience that directly inspired Skibase.",
+        exp3_date: "Sep 2022 — Nov 2026",
+        exp3_role: "B.Sc. Computer Engineering",
+        exp3_desc: "Undergraduate engineering studies focused on algorithms, database systems, software architecture, and applied AI.",
+        skills_heading: "Skills",
+        skills_sub: "Languages, databases, and infrastructure tools used across shipped projects.",
+        skills_lang: "Languages",
+        skills_web: "Web & Data",
+        skills_tools: "Tools & AI",
+        contact_heading: "Let's build something.",
+        contact_sub: "Open to software engineering internships, entry-level roles, and technical collaborations.",
+        roadmap_reset: "Show All",
+        roadmap_title: "Parallel Career & Academic Journey",
+        roadmap_desc: "Click any lane or brand badge to inspect details",
+        toast_copied: "Email copied to clipboard"
       }
     };
 
-    function setLang(lang) {
-      const t = translations[lang];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (t[key] !== undefined) el.textContent = t[key];
+    const roadmapDetails = {
+      'lane-beykent': {
+        tr: { title: "Beykent University", desc: "Lisans Eğitimi (Bilgisayar Mühendisliği)", period: "Eyl 2022 – Kas 2026" },
+        en: { title: "Beykent University", desc: "B.Sc. in Computer Engineering", period: "Sep 2022 – Nov 2026" }
+      },
+      'lane-decathlon': {
+        tr: { title: "Decathlon", desc: "Spor Danışmanı (Yarı Zamanlı)", period: "Haz 2023 – Güncel" },
+        en: { title: "Decathlon", desc: "Sales Consultant (Part-Time)", period: "Jun 2023 – Present" }
+      },
+      'lane-atez': {
+        tr: { title: "Atez Software Technologies", desc: "Yazılım Mühendisliği Stajyeri", period: "Tem – Ağu 2025" },
+        en: { title: "Atez Software Technologies", desc: "Software Engineering Intern", period: "Jul – Aug 2025" }
+      }
+    };
+
+    let activeLaneId = null;
+
+    function highlightLane(laneId) {
+      activeLaneId = laneId;
+      const lang = document.documentElement.lang === 'en' ? 'en' : 'tr';
+      const titleEl = document.getElementById('roadmap-info-title');
+      const descEl = document.getElementById('roadmap-info-desc');
+      const periodEl = document.getElementById('roadmap-info-period');
+
+      document.querySelectorAll('.roadmap-lane').forEach(lane => {
+        if (!laneId || lane.id === laneId) {
+          lane.style.opacity = '1';
+        } else {
+          lane.style.opacity = '0.22';
+        }
       });
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
+
+      document.querySelectorAll('.roadmap-legend').forEach(btn => {
+        const isSelected = laneId && btn.getAttribute('data-lane') === laneId;
+        const brandColor = btn.getAttribute('data-brand');
+        if (isSelected) {
+          btn.style.borderColor = brandColor;
+          btn.style.boxShadow = "none";
+        } else {
+          btn.style.borderColor = '';
+          btn.style.boxShadow = '';
+        }
       });
-      document.documentElement.lang = lang;
-      localStorage.setItem('lang', lang);
+
+      if (laneId && roadmapDetails[laneId]) {
+        const info = roadmapDetails[laneId][lang];
+        titleEl.textContent = info.title;
+        descEl.textContent = info.desc;
+        periodEl.textContent = info.period;
+      } else {
+        titleEl.textContent = translations[lang].roadmap_title;
+        descEl.textContent = translations[lang].roadmap_desc;
+        periodEl.textContent = lang === "tr" ? "Eyl 2022 – Ara 2026" : "Sep 2022 – Dec 2026";
+      }
     }
 
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => setLang(btn.dataset.lang));
-    });
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('a[href^="about.html"]').forEach(a => a.href = "about.html?lang=" + lang);
+      const trBtn = document.getElementById('lang-tr');
+      const enBtn = document.getElementById('lang-en');
 
-    const saved = localStorage.getItem('lang');
-    const browserLang = navigator.language.startsWith('tr') ? 'tr' : 'en';
-    setLang(saved || browserLang);
-  </script>
+      const activeClass = "px-3 py-1 rounded-full font-mono text-mono-sm bg-white text-[#0D131F] font-semibold shadow-sm transition-all duration-150";
+      const inactiveClass = "px-3 py-1 rounded-full font-mono text-mono-sm text-ios-ink-secondary hover:text-ios-ink transition-all duration-150";
 
-  <script>
-    (function () {
-      const svg = document.getElementById("parallelRoadmap");
-      const lanes = document.querySelectorAll(".lane-group");
-      const legends = document.querySelectorAll(".legend-item");
-      const detailCard = document.getElementById("detailCard");
-      const detailDot = document.getElementById("detailDot");
-      const detailTitle = document.getElementById("detailTitle");
-      const detailRole = document.getElementById("detailRole");
-      const detailPeriod = document.getElementById("detailPeriod");
-
-      const defaultState = {
-        title: "Paralel Kariyer & Akademik Yolculuk",
-        role: "Detayları görmek için şeritlerin veya marka etiketlerinin üzerine gelin",
-        period: "Sep 2022 – Nov 2026",
-        color: "#FDB813"
-      };
-
-      function updateDetailCard(lane) {
-        detailTitle.textContent = lane.dataset.title;
-        detailRole.textContent = lane.dataset.role;
-        detailPeriod.textContent = lane.dataset.period;
-        detailDot.style.background = lane.dataset.color;
-        detailDot.style.boxShadow = `0 0 12px ${lane.dataset.color}`;
-        detailCard.style.borderColor = `${lane.dataset.color}55`;
+      if (lang === 'tr') {
+        trBtn.className = activeClass;
+        enBtn.className = inactiveClass;
+        trBtn.setAttribute('aria-pressed', 'true');
+        enBtn.setAttribute('aria-pressed', 'false');
+      } else {
+        enBtn.className = activeClass;
+        trBtn.className = inactiveClass;
+        enBtn.setAttribute('aria-pressed', 'true');
+        trBtn.setAttribute('aria-pressed', 'false');
       }
 
-      function resetDetailCard() {
-        detailTitle.textContent = defaultState.title;
-        detailRole.textContent = defaultState.role;
-        detailPeriod.textContent = defaultState.period;
-        detailDot.style.background = defaultState.color;
-        detailDot.style.boxShadow = `0 0 10px ${defaultState.color}`;
-        detailCard.style.borderColor = "rgba(255,255,255,0.08)";
-      }
-
-      function highlightLane(id) {
-        svg.classList.add("has-hover");
-        lanes.forEach(function (lane) {
-          var isMatch = lane.id === id;
-          lane.classList.toggle("active", isMatch);
-          if (isMatch) updateDetailCard(lane);
-        });
-        legends.forEach(function (item) {
-          item.classList.toggle("active", item.dataset.target === id);
-        });
-      }
-
-      function resetHighlight() {
-        svg.classList.remove("has-hover");
-        lanes.forEach(function (lane) { lane.classList.remove("active"); });
-        legends.forEach(function (item) { item.classList.remove("active"); });
-        resetDetailCard();
-      }
-
-      lanes.forEach(function (lane) {
-        lane.addEventListener("mouseenter", function () { highlightLane(lane.id); });
-        lane.addEventListener("mouseleave", resetHighlight);
-        lane.addEventListener("click", function (e) {
-          e.stopPropagation();
-          lane.classList.contains("active") ? resetHighlight() : highlightLane(lane.id);
-        });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
       });
 
-      legends.forEach(function (item) {
-        item.addEventListener("mouseenter", function () { highlightLane(item.dataset.target); });
-        item.addEventListener("mouseleave", resetHighlight);
-        item.addEventListener("click", function (e) {
-          e.stopPropagation();
-          item.classList.contains("active") ? resetHighlight() : highlightLane(item.dataset.target);
-        });
+      highlightLane(activeLaneId);
+    }
+
+    function filterProjects(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-filter') === category;
+        btn.setAttribute('aria-pressed', isTarget ? 'true' : 'false');
+        if (isTarget) {
+          btn.className = "filter-btn inline-flex items-center px-3.5 py-1.5 rounded-full bg-white text-[#080808] font-semibold transition-colors duration-150";
+        } else {
+          btn.className = "filter-btn arch-pill inline-flex items-center px-3.5 py-1.5 rounded-full text-ios-ink hover:border-ios-border-strong transition-colors duration-150";
+        }
       });
 
-      document.body.addEventListener("click", resetHighlight);
-    })();
-  </script>
+      document.querySelectorAll('.project-card').forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        if (category === 'all' || cardCat === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
 
+    function copyEmail() {
+      const email = "kutaysen56@gmail.com";
+      try {
+        const textArea = document.createElement("textarea");
+        textArea.value = email;
+        textArea.style.position = "fixed";
+        textArea.style.opacity = "0";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).catch(() => {});
+        }
+      }
+      const toast = document.getElementById('copy-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+  </script>
+<script>if(new URLSearchParams(location.search).get("lang")==="en") setLang("en");</script>
+
+  <!-- Bottom Tab Bar (xl+ hidden) -->
+  <nav class="bottom-nav" aria-label="Tab navigation">
+    <a href="#projects" class="bottom-nav-item">
+      <span class="material-symbols-outlined">grid_view</span>
+      <span data-i18n="nav_projects">Projeler</span>
+    </a>
+    <a href="#experience" class="bottom-nav-item">
+      <span class="material-symbols-outlined">work_history</span>
+      <span data-i18n="nav_experience">Deneyim</span>
+    </a>
+    <a href="#skills" class="bottom-nav-item">
+      <span class="material-symbols-outlined">code</span>
+      <span data-i18n="nav_skills">Yetkinlikler</span>
+    </a>
+    <a href="#contact" class="bottom-nav-item">
+      <span class="material-symbols-outlined">mail</span>
+      <span data-i18n="nav_contact">İletişim</span>
+    </a>
+  </nav>
 </body>
 </html>
