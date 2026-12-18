@@ -22,7 +22,7 @@ body.warm-preview {
 .warm-preview .text-ios-ink-secondary { color: var(--warm-muted); }
 .warm-preview .text-ios-ink-tertiary { color: var(--warm-dim); }
 .warm-preview .border-ios-border { border-color: var(--warm-line); }
-.warm-preview .divide-ios-border > :not([hidden]) ~ :not([hidden]) { border-color: var(--warm-line); }
+.warm-preview .divide-ios-border > :not([hidden]) ~ :not([hidden]) { border-top-color: var(--warm-line); border-bottom-color: var(--warm-line); }
 .warm-preview .text-mono-sm, .warm-preview .text-mono-md { font-variant-numeric: tabular-nums; }
 .warm-preview :is(a,button):focus-visible { outline: 2px solid var(--warm-silver); outline-offset: 4px; }
 .warm-preview .bg-ios-pill { background: rgba(231,222,211,.065); }
@@ -273,3 +273,10 @@ body.warm-preview {
   html { scroll-behavior: auto; }
   .warm-preview *, .warm-preview *::before { transition-duration: 0s !important; animation: none !important; }
 }
+
+/* Keep the two-card filtered layouts balanced and the original brand accents visible. */
+.warm-preview #projects > .grid:has(.warm-ski.hidden) .warm-recognition:not(.hidden),
+.warm-preview #projects > .grid:has(.warm-recognition.hidden) .warm-ski:not(.hidden) { grid-column: 1 / -1; }
+.warm-preview .exp-row-atez { border-left-color: #2583B8; }
+.warm-preview .exp-row-decathlon { border-left-color: #3643BA; }
+.warm-preview .exp-row-beykent { border-left-color: #FFE600; }
