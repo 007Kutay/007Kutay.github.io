@@ -1,12 +1,14 @@
-/* Warm editorial palette. The background stays flat. Light belongs to the glass. */
+/* Neutral anthracite palette. Project-specific colours remain isolated below. */
 :root {
-  --warm-bg: #131211;
-  --warm-ink: #f5f2ee;
-  --warm-muted: #cdc7c0;
-  --warm-dim: #b2aba3;
-  --warm-silver: #e2dbd1;
-  --warm-line: rgba(232, 222, 210, .15);
-  --warm-line-strong: rgba(239, 230, 218, .26);
+  --warm-bg: #141414;
+  --warm-surface: #242424;
+  --warm-inset: #1c1c1c;
+  --warm-ink: #f5f5f5;
+  --warm-muted: #c8c8c8;
+  --warm-dim: #aaaaaa;
+  --warm-silver: #f5f5f5;
+  --warm-line: #303030;
+  --warm-line-strong: #434343;
   --warm-radius: 18px;
 }
 html { scroll-behavior: smooth; color-scheme: dark; }
@@ -25,19 +27,19 @@ body.warm-preview {
 .warm-preview .divide-ios-border > :not([hidden]) ~ :not([hidden]) { border-top-color: var(--warm-line); border-bottom-color: var(--warm-line); }
 .warm-preview .text-mono-sm, .warm-preview .text-mono-md { font-variant-numeric: tabular-nums; }
 .warm-preview :is(a,button):focus-visible { outline: 2px solid var(--warm-silver); outline-offset: 4px; }
-.warm-preview .bg-ios-pill { background: rgba(231,222,211,.065); }
+.warm-preview .bg-ios-pill { background: rgba(255,255,255,.065); }
 .warm-preview .arch-pill {
-  background: rgba(233,224,212,.045);
+  background: rgba(255,255,255,.045);
   border-color: var(--warm-line);
 }
-.warm-preview .arch-pill:hover { background: rgba(233,224,212,.10); border-color: var(--warm-line-strong); }
+.warm-preview .arch-pill:hover { background: rgba(255,255,255,.10); border-color: var(--warm-line-strong); }
 .warm-preview :is(a,button).bg-white, .warm-preview .filter-btn[aria-pressed="true"] {
-  color: #24201d;
+  color: #242424;
   background: var(--warm-silver);
   border: 1px solid transparent;
   box-shadow: none;
 }
-.warm-preview :is(a,button).bg-white:hover, .warm-preview .filter-btn[aria-pressed="true"]:hover { background: #f5f2ed; }
+.warm-preview :is(a,button).bg-white:hover, .warm-preview .filter-btn[aria-pressed="true"]:hover { background: #ffffff; }
 .warm-preview .arch-nav {
   background: transparent;
   border: none;
@@ -50,8 +52,8 @@ body.warm-preview {
   padding: 10px 18px 10px 22px;
   gap: 10px 18px;
   border-radius: 32px;
-  border: 1px solid rgba(232,222,210,.22);
-  background: rgba(38,35,32,.92);
+  border: 1px solid var(--warm-line);
+  background: rgba(36,36,36,.92);
   backdrop-filter: blur(8px) saturate(125%);
   -webkit-backdrop-filter: blur(8px) saturate(125%);
   box-shadow: 0 12px 24px rgba(0,0,0,.13), inset 0 1px rgba(255,255,255,.04);
@@ -81,7 +83,7 @@ body.warm-preview {
 }
 .warm-preview .arch-nav [role="group"] { background: rgba(255,255,255,.045); }
 .warm-preview .arch-nav button { min-width: 36px; min-height: 31px; }
-.warm-preview .arch-nav button[aria-pressed="true"] { color: #24201d; background: var(--warm-silver); }
+.warm-preview .arch-nav button[aria-pressed="true"] { color: #242424; background: var(--warm-silver); }
 .warm-preview .arch-nav button[aria-pressed="false"] { color: var(--warm-muted); }
 .warm-preview .warm-hero {
   padding-block: clamp(54px,6vw,84px);
@@ -112,8 +114,8 @@ body.warm-preview {
 }
 .warm-hero a { min-height: 42px; }
 .warm-preview .warm-dossier {
-  background: linear-gradient(150deg, #292521 0%, #201e1c 67%);
-  border: 1px solid var(--warm-line-strong);
+  background: var(--warm-surface);
+  border: 1px solid var(--warm-line);
   border-radius: var(--warm-radius);
   padding: clamp(22px,2.5vw,32px);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 18px 46px rgba(0,0,0,.15);
@@ -179,8 +181,8 @@ body.warm-preview {
 .warm-preview .project-card a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .warm-preview #experience, .warm-preview #skills { padding-block: clamp(28px,4vw,42px); }
 .warm-preview #experience > .frosted-template {
-  background: linear-gradient(145deg, #272522, #211f1c);
-  border-color: var(--warm-line-strong);
+  background: var(--warm-surface);
+  border-color: var(--warm-line);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
   border-radius: var(--warm-radius);
   padding: clamp(23px,3vw,34px);
@@ -188,22 +190,22 @@ body.warm-preview {
 .warm-preview #experience > .frosted-template > .grid { gap: clamp(20px,3vw,36px); }
 .warm-preview :is(.exp-row-atez,.exp-row-decathlon,.exp-row-beykent) { padding-block: 20px; }
 .warm-preview .warm-roadmap {
-  background: #1c1b19;
-  border: 1px solid rgba(232,222,210,.14);
+  background: var(--warm-inset);
+  border: 1px solid var(--warm-line);
   box-shadow: none;
   border-radius: 12px;
   padding: clamp(15px,2.4vw,26px);
 }
 .warm-preview .warm-roadmap .frosted-chip {
-  background: rgba(233,224,212,.05);
+  background: rgba(255,255,255,.05);
   border-color: var(--warm-line);
   min-height: 36px;
   box-shadow: none;
 }
-.warm-preview .warm-roadmap .frosted-chip:hover { background: rgba(233,224,212,.1); }
-.warm-preview .warm-roadmap .overflow-x-auto { scrollbar-color: #69635e #25221f; overscroll-behavior-inline: contain; }
+.warm-preview .warm-roadmap .frosted-chip:hover { background: rgba(255,255,255,.1); }
+.warm-preview .warm-roadmap .overflow-x-auto { scrollbar-color: #777777 #242424; overscroll-behavior-inline: contain; }
 .warm-preview #skills > .frosted-template {
-  background: linear-gradient(140deg, #272724, #21211f);
+  background: var(--warm-surface);
   border-color: var(--warm-line);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
   border-radius: var(--warm-radius);
@@ -213,28 +215,28 @@ body.warm-preview {
   padding: 8px 13px;
   color: var(--warm-ink);
   border-color: var(--warm-line);
-  background: rgba(235,224,211,.045);
+  background: rgba(255,255,255,.045);
   box-shadow: none;
 }
-.warm-preview #skills .skill-pill:hover { background: rgba(235,224,211,.10); border-color: var(--warm-line-strong); }
+.warm-preview #skills .skill-pill:hover { background: rgba(255,255,255,.10); border-color: var(--warm-line-strong); }
 .warm-preview #contact { padding-block: clamp(28px,4vw,48px) clamp(46px,6vw,80px); }
 .warm-preview .warm-contact {
-  background: linear-gradient(110deg, #312b25, #262321 75%);
-  border: 1px solid var(--warm-line-strong);
+  background: var(--warm-surface);
+  border: 1px solid var(--warm-line);
   border-radius: var(--warm-radius);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.055);
   padding: clamp(24px,3.8vw,42px);
 }
 .warm-preview .bottom-nav {
-  background: rgba(27,25,23,.96);
+  background: rgba(36,36,36,.96);
   border-top-color: var(--warm-line);
 }
 .warm-preview .bottom-nav-item { color: var(--warm-dim); }
 .warm-preview .bottom-nav-item:is(:active,.active,:hover) { color: var(--warm-ink); }
-.warm-preview #copy-toast { bottom: 80px; background: var(--warm-silver); color: #24201d; }
+.warm-preview #copy-toast { bottom: 80px; background: var(--warm-silver); color: #242424; }
 .warm-about #about .frosted-template {
-  background: linear-gradient(145deg, #292521, #211f1c);
-  border: 1px solid var(--warm-line-strong);
+  background: var(--warm-surface);
+  border: 1px solid var(--warm-line);
   border-radius: var(--warm-radius);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
   padding: clamp(24px,4vw,44px);
@@ -282,12 +284,22 @@ body.warm-preview {
 
 /* Portfolio project visual identities — grounded in the archived product UI and data. */
 .warm-preview .project-card {
+  --warm-ink: #f5f2ee;
+  --warm-muted: #cdc7c0;
+  --warm-dim: #b2aba3;
+  --warm-silver: #e2dbd1;
+  --warm-line: rgba(232, 222, 210, .15);
+  --warm-line-strong: rgba(239, 230, 218, .26);
   --project-accent: #d7cfc4;
   --project-line: rgba(232,222,210,.19);
   border-color: var(--project-line);
 }
 .warm-preview .project-card:not(.hidden):hover { border-color: var(--project-accent); }
 .warm-preview .project-card.hidden { display: none; }
+.warm-preview .project-card .bg-ios-pill { background: rgba(231,222,211,.065); }
+.warm-preview .project-card footer .bg-ios-pill { background: transparent; }
+.warm-preview .project-card .arch-pill { background: rgba(233,224,212,.045); }
+.warm-preview .project-card .arch-pill:hover { background: rgba(233,224,212,.10); }
 .warm-preview .warm-flux {
   --project-accent: #be9aff;
   --project-line: #4b3d69;
