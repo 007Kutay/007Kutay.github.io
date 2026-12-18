@@ -1,0 +1,529 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nasıl çalışırım? · Kutay Necdet Şen</title>
+  <meta name="description" content="Kutay Necdet Şen — çalışma profili: yetkinlik envanteri ve takım rolleri.">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'ios-bg': '#080808',
+            'ios-surface': '#181818',
+            'ios-surface-elevated': '#242424',
+            'ios-ink': '#F5F5F5',
+            'ios-ink-secondary': '#A3A3A3',
+            'ios-ink-tertiary': '#858585',
+            'ios-border': 'rgba(255, 255, 255, 0.08)',
+            'ios-border-strong': 'rgba(255, 255, 255, 0.18)',
+            'ios-accent': '#FFFFFF',
+            'ios-accent-hover': '#E5E5E5',
+            'ios-pill': 'rgba(255, 255, 255, 0.05)',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '22px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+          },
+          fontFamily: {
+            'display': ['system-ui', '"Segoe UI"', 'sans-serif'],
+            'headline': ['system-ui', '"Segoe UI"', 'sans-serif'],
+            'title': ['system-ui', '"Segoe UI"', 'sans-serif'],
+            'body': ['system-ui', '"Segoe UI"', 'sans-serif'],
+            'label': ['system-ui', '"Segoe UI"', 'sans-serif'],
+            'mono': ['system-ui', '"Segoe UI"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['21px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-lg-mobile': ['19px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['16px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Inter Font & Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Clean Architectural Header & Solid Matte Cards */
+    .arch-nav {
+      background: rgba(12, 12, 12, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .arch-card {
+      background: #181818;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .arch-card-interactive:hover {
+      background: #222222;
+      border-color: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .arch-subpanel {
+      background: #121212;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .arch-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    /* Dedicated Frosted Glass Template Containers (Sadece Deneyim & Yetkinlikler için) */
+    .frosted-template {
+      background: linear-gradient(145deg, rgba(58, 58, 58, 0.48) 0%, rgba(28, 28, 28, 0.36) 100%);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 20px 50px -12px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .frosted-inner-surface {
+      background: rgba(12, 12, 12, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .frosted-chip {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Neutral Frosted Glass Skill Pills (Original Brand Logos Inside) */
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F5F5F5;
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      transition: transform 160ms cubic-bezier(0.2, 0, 0, 1), background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .skill-pill:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 6px 18px -4px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    }
+  
+    .roadmap-lane:focus-visible { outline: none; }
+    .roadmap-lane:focus-visible { filter: brightness(1.25); }
+    .arch-card-interactive:hover { transform: none; }
+    body { isolation: isolate; font-family: system-ui, 'Segoe UI', sans-serif; }
+    section { scroll-margin-top: 75px; }
+  
+    #about { scroll-margin-top: 90px; }
+    .about-layout { display:grid; grid-template-columns: minmax(0, 230px) minmax(0,1fr); gap:28px; align-items:center; }
+    .about-photo { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 48%; border-radius:12px; border:1px solid rgba(255,255,255,.14); display:block; }
+    @media(max-width:640px) { .about-layout { grid-template-columns:1fr; gap:20px; } .about-photo { max-width:260px; } }
+  
+    /* ── Mobile & touch improvements ── */
+    a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      display: flex; align-items: stretch;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    @media(min-width:1280px) { .bottom-nav { display:none; } }
+
+    .bottom-nav-item {
+      flex:1; display:flex; flex-direction:column; align-items:center;
+      justify-content:center; gap:3px; padding:10px 4px 8px;
+      min-height:56px; color:#858585;
+      text-decoration:none; background:none; border:none; cursor:pointer;
+      font-family:system-ui,'Segoe UI',sans-serif;
+      font-size:10px; font-weight:500; letter-spacing:0.1px;
+      -webkit-tap-highlight-color:transparent;
+      transition:color 100ms ease;
+    }
+    .bottom-nav-item:active, .bottom-nav-item.active { color:#F5F5F5; }
+    .bottom-nav-item .material-symbols-outlined { font-size:20px; width:20px; height:20px; line-height:20px !important; }
+
+    @media(max-width:1279px) {
+      #page-wrap { padding-bottom:calc(72px + env(safe-area-inset-bottom,0px)) !important; }
+    }
+
+    .about-nav-label-full { display:inline; }
+    .about-nav-label-short { display:none; }
+    @media(max-width:479px) {
+      .about-nav-label-full { display:none; }
+      .about-nav-label-short { display:inline; }
+    }
+
+    /* ── Basket-weave background pattern ── */
+    .bg-weave {
+      position: absolute;
+      inset: 0;
+      opacity: 0.065;
+      background-size: 48px 48px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect x='1' y='2' width='22' height='8' fill='white'/%3E%3Crect x='1' y='14' width='22' height='8' fill='white'/%3E%3Crect x='25' y='2' width='8' height='22' fill='white'/%3E%3Crect x='37' y='2' width='8' height='22' fill='white'/%3E%3Crect x='1' y='26' width='8' height='22' fill='white'/%3E%3Crect x='13' y='26' width='8' height='22' fill='white'/%3E%3Crect x='25' y='26' width='22' height='8' fill='white'/%3E%3Crect x='25' y='38' width='22' height='8' fill='white'/%3E%3C/svg%3E");
+    }
+      /* ── Hero monogram ── */
+    .hero-monogram {
+      position: absolute; top: -0.1em; right: -0.02em;
+      font-size: clamp(90px, 18vw, 210px); font-weight: 800; line-height: 1;
+      color: rgba(255,255,255,0.028); letter-spacing: -0.04em;
+      font-family: system-ui, 'Segoe UI', sans-serif;
+      pointer-events: none; user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-ios-bg text-ios-ink font-body antialiased selection:bg-white selection:text-[#080808]" style="background-color: #141414;">
+  <div id="page-wrap" class="min-h-screen flex flex-col pb-24">
+
+    <!-- Clean Architectural Header -->
+    <header class="sticky top-0 z-30 arch-nav">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-3"><a href="index.html" class="flex items-baseline gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ios-ink rounded-sm">
+          <span class="font-headline text-headline-md text-ios-ink">Kutay Necdet Şen</span>
+          <span class="hidden sm:inline font-mono text-mono-sm text-ios-ink-secondary">/ İstanbul</span>
+        </a><a href="calisma-profili.html" aria-current="page" class="about-nav font-label text-label-md text-ios-ink-secondary hover:text-ios-ink border-l border-ios-border pl-3" data-i18n="page_title">Nasıl çalışırım?</a></div>
+
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-gutter-md">
+          <a href="index.html#projects" class="font-label text-label-lg text-ios-ink-secondary hover:text-ios-ink transition-colors duration-150" data-i18n="nav_projects">Projeler</a>
+          <a href="index.html#experience" class="font-label text-label-lg text-ios-ink-secondary hover:text-ios-ink transition-colors duration-150" data-i18n="nav_experience">Deneyim</a>
+          <a href="index.html#skills" class="font-label text-label-lg text-ios-ink-secondary hover:text-ios-ink transition-colors duration-150" data-i18n="nav_skills">Yetkinlikler</a>
+          <a href="index.html#contact" class="font-label text-label-lg text-ios-ink-secondary hover:text-ios-ink transition-colors duration-150" data-i18n="nav_contact">İletişim</a>
+        </nav>
+
+        <!-- Segmented Control Language Switcher -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="inline-flex items-center rounded-full bg-ios-pill p-1 border border-ios-border" role="group" aria-label="Language switch">
+            <button id="lang-tr" type="button" onclick="setLang('tr')" class="px-3 py-1 rounded-full font-mono text-mono-sm bg-white text-[#080808] font-semibold shadow-sm transition-all duration-150" aria-pressed="true">TR</button>
+            <button id="lang-en" type="button" onclick="setLang('en')" class="px-3 py-1 rounded-full font-mono text-mono-sm text-ios-ink-secondary hover:text-ios-ink transition-all duration-150" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <div class="max-w-6xl mx-auto px-gutter-lg pt-gutter-xl"><a href="index.html#skills" class="font-label text-label-lg text-ios-ink-secondary hover:text-ios-ink" data-i18n="back">← Ana sayfa</a></div>
+
+      <!-- Intro -->
+      <section class="max-w-6xl mx-auto px-gutter-lg pt-gutter-xl pb-section border-b border-ios-border">
+        <div class="relative flex flex-col gap-gutter-md overflow-hidden">
+          <span class="hero-monogram" aria-hidden="true">KNŞ</span>
+          <span class="font-mono text-mono-sm text-ios-ink-tertiary" data-i18n="eyebrow">Çalışma Profili · 2026</span>
+          <h1 class="font-headline text-ios-ink" style="font-size:clamp(26px,4vw,36px);line-height:1.15;font-weight:700;" data-i18n="page_title">Nasıl çalışırım?</h1>
+          <p class="font-body text-body-lg text-ios-ink-secondary max-w-prose text-pretty" data-i18n="intro">İki bağımsız değerlendirme, tutarlı bir çalışma profili. Bir yetkinlik envanteri ve bir takım rolü envanteri aynı yönü gösteriyor: planlayan, işi ilerleten ve bitiren biri.</p>
+          <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+            <span class="arch-pill inline-flex items-center h-8 px-3 rounded-full font-mono text-mono-sm text-ios-ink-secondary">Başlangıç Noktası Akademi · 18 <span data-i18n="pill_comp" class="ml-1">yetkinlik</span></span>
+            <span class="arch-pill inline-flex items-center h-8 px-3 rounded-full font-mono text-mono-sm text-ios-ink-secondary">Sova Team Styles · 8 <span data-i18n="pill_roles" class="ml-1">takım rolü</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Intersection cards -->
+      <section class="max-w-6xl mx-auto px-gutter-lg py-section">
+        <div class="flex flex-col gap-gutter-xs mb-gutter-xl">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-ios-ink" data-i18n="cards_heading">İki testin kesiştiği yer</h2>
+          <p class="font-body text-body-md text-ios-ink-secondary" data-i18n="cards_sub">Her güçlü yön, iki envanterin ortak sonucuna ve sitedeki somut bir işe dayanıyor.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <!-- Card 1 -->
+          <article class="arch-card arch-card-interactive rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="material-symbols-outlined text-ios-ink" style="font-size:22px" aria-hidden="true">architecture</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-lg text-ios-ink" data-i18n="c1_title">Planlayıp bitiririm</h3>
+              <p class="font-body text-body-sm text-ios-ink-secondary text-pretty" data-i18n="c1_desc">Fikri uygulanabilir bir plana çeviririm ve iş bitene kadar ilerletirim.</p>
+            </div>
+            <dl class="arch-subpanel rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <dt class="font-mono text-mono-sm text-ios-ink-tertiary" data-i18n="c1_m1">Sonuç Odaklılık</dt>
+                <dd class="font-mono text-mono-md text-ios-ink tabular-nums">4,8 / 5</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <dt class="font-mono text-mono-sm text-ios-ink-tertiary" data-i18n="c1_m2">Sova · en baskın roller</dt>
+                <dd class="font-mono text-mono-md text-ios-ink">Architect · Energiser</dd>
+              </div>
+            </dl>
+            <a href="https://github.com/007Kutay/skibase" target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex items-center gap-1 font-label text-label-md text-ios-ink-secondary hover:text-ios-ink">
+              <span data-i18n="c1_proof">Kanıt: Skibase</span>
+              <span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">arrow_outward</span>
+            </a>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="arch-card arch-card-interactive rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="material-symbols-outlined text-ios-ink" style="font-size:22px" aria-hidden="true">self_improvement</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-lg text-ios-ink" data-i18n="c2_title">Baskı altında sakin kalırım</h3>
+              <p class="font-body text-body-sm text-ios-ink-secondary text-pretty" data-i18n="c2_desc">Yoğun tempoda odağımı korurum; zorlu dönemlerden toparlanıp devam ederim.</p>
+            </div>
+            <dl class="arch-subpanel rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <dt class="font-mono text-mono-sm text-ios-ink-tertiary" data-i18n="c2_m1">Dayanıklılık & Stres Yönetimi</dt>
+                <dd class="font-mono text-mono-md text-ios-ink tabular-nums">4,8 / 5</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <dt class="font-mono text-mono-sm text-ios-ink-tertiary" data-i18n="c2_m2">Sova · ikinci rol</dt>
+                <dd class="font-mono text-mono-md text-ios-ink">Energiser</dd>
+              </div>
+            </dl>
+            <a href="index.html#experience" class="mt-auto inline-flex items-center gap-1 font-label text-label-md text-ios-ink-secondary hover:text-ios-ink">
+              <span data-i18n="c2_proof">Kanıt: Okulla birlikte 2023'ten beri Decathlon</span>
+              <span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="arch-card arch-card-interactive rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="material-symbols-outlined text-ios-ink" style="font-size:22px" aria-hidden="true">bolt</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-lg text-ios-ink" data-i18n="c3_title">Hızlı öğrenirim</h3>
+              <p class="font-body text-body-sm text-ios-ink-secondary text-pretty" data-i18n="c3_desc">Yeni bir alanı hızla kavrar, denemeye ve ölçmeye dönüştürürüm.</p>
+            </div>
+            <dl class="arch-subpanel rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <dt class="font-mono text-mono-sm text-ios-ink-tertiary" data-i18n="c3_m1">Öğrenme Çevikliği & Merak</dt>
+                <dd class="font-mono text-mono-md text-ios-ink tabular-nums">4,3 / 5</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <dt class="font-mono text-mono-sm text-ios-ink-tertiary" data-i18n="c3_m2">Motivasyon</dt>
+                <dd class="font-mono text-mono-md text-ios-ink" data-i18n="c3_m2v">Uzmanlaşma</dd>
+              </div>
+            </dl>
+            <a href="dd-benchmark.html" class="mt-auto inline-flex items-center gap-1 font-label text-label-md text-ios-ink-secondary hover:text-ios-ink">
+              <span data-i18n="c3_proof">Kanıt: DD Benchmark</span>
+              <span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Profiles: competencies + team roles -->
+      <section class="max-w-6xl mx-auto px-gutter-lg py-gutter-lg">
+        <div class="frosted-template rounded-xl p-gutter-lg sm:p-gutter-xl grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+
+          <!-- Competency bars -->
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-ios-ink" data-i18n="comp_heading">Yetkinlik profili</h2>
+              <p class="font-body text-body-sm text-ios-ink-secondary" data-i18n="comp_sub">Başlangıç Noktası Akademi · en yüksek 6 yetkinlik (1–5)</p>
+            </div>
+            <ul class="flex flex-col gap-gutter-md" id="comp-list"></ul>
+          </div>
+
+          <!-- Team roles radar -->
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-ios-ink" data-i18n="team_heading">Takım rolleri</h2>
+              <p class="font-body text-body-sm text-ios-ink-secondary" data-i18n="team_sub">Sova Team Styles · 8 rol, yaklaşık seviye (1–5)</p>
+            </div>
+            <div class="frosted-inner-surface rounded-lg p-gutter-md flex justify-center">
+              <svg id="radar" viewBox="0 0 440 330" class="w-full" style="max-width:440px" role="img" aria-labelledby="radar-title">
+                <title id="radar-title">Sova takım rolleri radar grafiği</title>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-ios-ink-secondary text-pretty" data-i18n="team_note">Takım içinde rolüm işi plana dökmek ve ilerletmek. Yön belirleme ve eleştirel analiz ise ekibe başkalarının kattığı, benim tamamladığım taraf.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Motivation + growth -->
+      <section class="max-w-6xl mx-auto px-gutter-lg py-gutter-lg">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <article class="arch-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-ios-ink-tertiary" data-i18n="mot_label">Beni harekete geçirenler</span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span class="skill-pill font-label text-label-lg" data-i18n="mot1">Uzmanlaşma</span>
+              <span class="skill-pill font-label text-label-lg" data-i18n="mot2">Faal olma</span>
+              <span class="skill-pill font-label text-label-lg" data-i18n="mot3">Değer yaratma</span>
+            </div>
+            <p class="font-body text-body-sm text-ios-ink-secondary text-pretty" data-i18n="mot_desc">Envanterde en sık öne koyduğum üç motivasyon. Karar alırken ve bir işe bağlanırken belirleyici olanlar bunlar.</p>
+          </article>
+
+          <article class="arch-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md" style="border-left:2px solid rgba(255,255,255,0.35)">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-ios-ink-tertiary" data-i18n="grow_label">Üzerinde çalıştığım</span>
+              <span class="font-mono text-mono-sm text-ios-ink-secondary tabular-nums">3,0 / 5</span>
+            </div>
+            <h3 class="font-title text-title-lg text-ios-ink" data-i18n="grow_title">Etkili İletişim</h3>
+            <p class="font-body text-body-sm text-ios-ink-secondary text-pretty" data-i18n="grow_desc">Fikirlerimi daha net aktarmak için çalışmalarımı yazıya döküyor ve sunum pratiği yapıyorum.</p>
+            <a href="dd-benchmark.html" class="mt-auto inline-flex items-center gap-1 font-label text-label-md text-ios-ink-secondary hover:text-ios-ink">
+              <span data-i18n="grow_proof">Örnek: DD Benchmark yazısı</span>
+              <span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Sources -->
+      <section class="max-w-6xl mx-auto px-gutter-lg pt-gutter-lg pb-section">
+        <p class="font-mono text-mono-sm text-ios-ink-tertiary text-pretty border-t border-ios-border pt-gutter-lg" data-i18n="sources">Kaynaklar: Başlangıç Noktası Akademi Yetkinlik Envanteri (Kasım 2026) · Sova Team Styles Report (Ekim 2026). Sonuçlar kişinin kendi beyanına dayanır; Sova seviyeleri rapordaki göstergelerden yaklaşık okunmuştur.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+const translations={
+tr:{page_title:"Nasıl çalışırım?",back:"← Ana sayfa",eyebrow:"Çalışma Profili · 2026",
+intro:"İki bağımsız değerlendirme, tutarlı bir çalışma profili. Bir yetkinlik envanteri ve bir takım rolü envanteri aynı yönü gösteriyor: planlayan, işi ilerleten ve bitiren biri.",
+pill_comp:"yetkinlik",pill_roles:"takım rolü",
+cards_heading:"İki testin kesiştiği yer",cards_sub:"Her güçlü yön, iki envanterin ortak sonucuna ve sitedeki somut bir işe dayanıyor.",
+c1_title:"Planlayıp bitiririm",c1_desc:"Fikri uygulanabilir bir plana çeviririm ve iş bitene kadar ilerletirim.",c1_m1:"Sonuç Odaklılık",c1_m2:"Sova · en baskın roller",c1_proof:"Kanıt: Skibase",
+c2_title:"Baskı altında sakin kalırım",c2_desc:"Yoğun tempoda odağımı korurum; zorlu dönemlerden toparlanıp devam ederim.",c2_m1:"Dayanıklılık & Stres Yönetimi",c2_m2:"Sova · ikinci rol",c2_proof:"Kanıt: Okulla birlikte 2023'ten beri Decathlon",
+c3_title:"Hızlı öğrenirim",c3_desc:"Yeni bir alanı hızla kavrar, denemeye ve ölçmeye dönüştürürüm.",c3_m1:"Öğrenme Çevikliği & Merak",c3_m2:"Motivasyon",c3_m2v:"Uzmanlaşma",c3_proof:"Kanıt: DD Benchmark",
+comp_heading:"Yetkinlik profili",comp_sub:"Başlangıç Noktası Akademi · en yüksek 6 yetkinlik (1–5)",
+team_heading:"Takım rolleri",team_sub:"Sova Team Styles · 8 rol, yaklaşık seviye (1–5)",
+team_note:"Takım içinde rolüm işi plana dökmek ve ilerletmek. Yön belirleme ve eleştirel analiz ise ekibe başkalarının kattığı, benim tamamladığım taraf.",
+mot_label:"Beni harekete geçirenler",mot1:"Uzmanlaşma",mot2:"Faal olma",mot3:"Değer yaratma",
+mot_desc:"Envanterde en sık öne koyduğum üç motivasyon. Karar alırken ve bir işe bağlanırken belirleyici olanlar bunlar.",
+grow_label:"Üzerinde çalıştığım",grow_title:"Etkili İletişim",grow_desc:"Fikirlerimi daha net aktarmak için çalışmalarımı yazıya döküyor ve sunum pratiği yapıyorum.",grow_proof:"Örnek: DD Benchmark yazısı",
+sources:"Kaynaklar: Başlangıç Noktası Akademi Yetkinlik Envanteri (Kasım 2026) · Sova Team Styles Report (Ekim 2026). Sonuçlar kişinin kendi beyanına dayanır; Sova seviyeleri rapordaki göstergelerden yaklaşık okunmuştur.",
+nav_projects:"Projeler",nav_experience:"Deneyim",nav_skills:"Yetkinlikler",nav_contact:"İletişim",nav_home:"Ana Sayfa",
+radar_title:"Sova takım rolleri radar grafiği"},
+en:{page_title:"How do I work?",back:"← Home",eyebrow:"Work Profile · 2026",
+intro:"Two independent assessments, one consistent work profile. A competency inventory and a team-role inventory point the same way: someone who plans, drives the work forward and gets it done.",
+pill_comp:"competencies",pill_roles:"team roles",
+cards_heading:"Where the two assessments meet",cards_sub:"Each strength rests on a result both inventories share, and on concrete work shown on this site.",
+c1_title:"I plan and I finish",c1_desc:"I turn ideas into workable plans and keep the work moving until it ships.",c1_m1:"Results Orientation",c1_m2:"Sova · top roles",c1_proof:"Proof: Skibase",
+c2_title:"I stay calm under pressure",c2_desc:"I keep my focus at a high pace and recover quickly from tough stretches.",c2_m1:"Resilience & Stress Mgmt.",c2_m2:"Sova · second role",c2_proof:"Proof: Decathlon alongside university since 2023",
+c3_title:"I learn fast",c3_desc:"I pick up new fields quickly and turn them into experiments and measurements.",c3_m1:"Learning Agility & Curiosity",c3_m2:"Motivation",c3_m2v:"Mastery",c3_proof:"Proof: DD Benchmark",
+comp_heading:"Competency profile",comp_sub:"Başlangıç Noktası Akademi · top 6 competencies (1–5)",
+team_heading:"Team roles",team_sub:"Sova Team Styles · 8 roles, approximate level (1–5)",
+team_note:"In a team, my role is to turn work into a plan and push it forward. Setting direction and critical analysis are what others bring, and where I complement them.",
+mot_label:"What drives me",mot1:"Mastery",mot2:"Being active",mot3:"Creating value",
+mot_desc:"The three motivations I ranked highest most often. They shape how I make decisions and commit to work.",
+grow_label:"Working on",grow_title:"Effective Communication",grow_desc:"To share my ideas more clearly, I write up my work and practise presenting it.",grow_proof:"Example: the DD Benchmark write-up",
+sources:"Sources: Başlangıç Noktası Akademi Competency Inventory (Nov 2026) · Sova Team Styles Report (Oct 2026). Results are self-reported; Sova levels are approximate readings of the report's indicators.",
+nav_projects:"Projects",nav_experience:"Experience",nav_skills:"Skills",nav_contact:"Contact",nav_home:"Home",
+radar_title:"Sova team roles radar chart"}};
+
+const competencies=[
+  {tr:"Dayanıklılık & Stres Yönetimi",en:"Resilience & Stress Management",v:4.8},
+  {tr:"Sonuç Odaklılık",en:"Results Orientation",v:4.8},
+  {tr:"Öğrenme Çevikliği & Merak",en:"Learning Agility & Curiosity",v:4.3},
+  {tr:"Empati & Duygusal Zeka",en:"Empathy & Emotional Intelligence",v:4.3},
+  {tr:"İşbirliği & Takım Çalışması",en:"Collaboration & Teamwork",v:4.3},
+  {tr:"Amaç & Etki Odaklılık",en:"Purpose & Impact Orientation",v:4.0}];
+
+// Clockwise from top; levels read approximately from the Sova report
+const roles=[
+  {n:"Director",v:2},{n:"Energiser",v:4},{n:"Architect",v:4},{n:"Harmoniser",v:2},
+  {n:"Analyst",v:2},{n:"Auditor",v:3},{n:"Connector",v:3},{n:"Catalyst",v:2}];
+
+function renderComp(lang){
+  const fmt=v=>lang==='tr'?v.toFixed(1).replace('.',','):v.toFixed(1);
+  document.getElementById('comp-list').innerHTML=competencies.map(c=>`
+    <li class="flex flex-col gap-1.5">
+      <div class="flex items-baseline justify-between gap-gutter-sm">
+        <span class="font-body text-body-sm text-ios-ink">${c[lang]}</span>
+        <span class="font-mono text-mono-sm text-ios-ink tabular-nums">${fmt(c.v)}</span>
+      </div>
+      <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.08)">
+        <div class="h-full rounded-full" style="width:${(c.v/5*100).toFixed(1)}%;background:#F5F5F5"></div>
+      </div>
+    </li>`).join('');
+}
+
+function renderRadar(){
+  const svg=document.getElementById('radar'),cx=220,cy=165,R=112,N=roles.length;
+  const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return[cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+  let h='';
+  for(let l=1;l<=5;l++){
+    const p=roles.map((_,i)=>pt(i,R*l/5).map(n=>n.toFixed(1)).join(',')).join(' ');
+    h+=`<polygon points="${p}" fill="none" stroke="rgba(255,255,255,${l===5?0.18:0.08})" stroke-width="1"/>`;
+  }
+  roles.forEach((_,i)=>{const[x,y]=pt(i,R);h+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.08)"/>`;});
+  const poly=roles.map((r,i)=>pt(i,R*r.v/5).map(n=>n.toFixed(1)).join(',')).join(' ');
+  h+=`<polygon points="${poly}" fill="rgba(245,245,245,0.14)" stroke="#F5F5F5" stroke-width="1.5" stroke-linejoin="round"/>`;
+  roles.forEach((r,i)=>{
+    const[x,y]=pt(i,R*r.v/5);
+    h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.v>=4?4:3}" fill="${r.v>=4?'#F5F5F5':'#858585'}"/>`;
+    const[lx,ly]=pt(i,R+20);const anchor=Math.abs(lx-cx)<4?'middle':(lx>cx?'start':'end');
+    const strong=r.v>=4;
+    h+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="${anchor}" font-family="system-ui,'Segoe UI',sans-serif" font-size="14" font-weight="${strong?600:500}" fill="${strong?'#F5F5F5':'#A3A3A3'}">${r.n}</text>`;
+  });
+  svg.insertAdjacentHTML('beforeend',h);
+}
+
+function setLang(lang){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{const t=translations[lang][e.dataset.i18n];if(t)e.textContent=t;});
+  document.title=translations[lang].page_title+' · Kutay Necdet Şen';
+  document.getElementById('radar-title').textContent=translations[lang].radar_title;
+  for(const l of ['tr','en']){const b=document.getElementById('lang-'+l);b.setAttribute('aria-pressed',String(l===lang));b.className='px-3 py-1 rounded-full font-mono text-mono-sm '+(l===lang?'bg-white text-[#080808] font-semibold':'text-ios-ink-secondary hover:text-ios-ink');}
+  document.querySelectorAll('a[href^="index.html"],a[href^="dd-benchmark.html"]').forEach(a=>{const raw=a.getAttribute('href');const base=raw.split(/[?#]/)[0];const hash=raw.split('#')[1];a.href=base+(base==='index.html'?'?lang='+lang:'')+(hash?'#'+hash:'');});
+  renderComp(lang);
+}
+renderRadar();
+setLang(new URLSearchParams(location.search).get('lang')==='en'?'en':'tr');
+  </script>
+
+  <!-- Bottom Tab Bar (xl+ hidden) -->
+  <nav class="bottom-nav" aria-label="Tab navigation">
+    <a href="index.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">arrow_back</span>
+      <span data-i18n="nav_home">Ana Sayfa</span>
+    </a>
+    <a href="index.html#projects" class="bottom-nav-item">
+      <span class="material-symbols-outlined">grid_view</span>
+      <span data-i18n="nav_projects">Projeler</span>
+    </a>
+    <a href="index.html#skills" class="bottom-nav-item">
+      <span class="material-symbols-outlined">code</span>
+      <span data-i18n="nav_skills">Yetkinlikler</span>
+    </a>
+    <a href="index.html#contact" class="bottom-nav-item">
+      <span class="material-symbols-outlined">mail</span>
+      <span data-i18n="nav_contact">İletişim</span>
+    </a>
+  </nav>
+</body></html>

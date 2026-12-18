@@ -663,6 +663,10 @@
               <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="skills_sub">
                 Projelerde aktif olarak kullandığım diller, veri tabanları ve altyapı araçları.
               </p>
+              <a href="calisma-profili.html" class="arch-pill self-start inline-flex items-center gap-gutter-sm h-9 px-4 mt-gutter-sm rounded-full text-ios-ink hover:bg-white/10 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                <span class="font-label text-label-md" data-i18n="work_profile_link">Nasıl çalışırım? Çalışma profilim</span>
+                <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">arrow_forward</span>
+              </a>
             </div>
 
             <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
@@ -950,6 +954,7 @@
         exp3_desc: "Algoritmalar, veri tabanı sistemleri, yazılım mimarisi ve uygulamalı yapay zekâ alanlarında mühendislik eğitimi.",
         skills_heading: "Yetkinlikler",
         skills_sub: "Projelerde aktif olarak kullandığım diller, veri tabanları ve altyapı araçları.",
+        work_profile_link: "Nasıl çalışırım? Çalışma profilim",
         skills_lang: "Diller",
         skills_web: "Web & Veri",
         skills_tools: "Araçlar & AI",
@@ -1013,6 +1018,7 @@
         exp3_desc: "Undergraduate engineering studies focused on algorithms, database systems, software architecture, and applied AI.",
         skills_heading: "Skills",
         skills_sub: "Languages, databases, and infrastructure tools used across shipped projects.",
+        work_profile_link: "How do I work? My work profile",
         skills_lang: "Languages",
         skills_web: "Web & Data",
         skills_tools: "Tools & AI",
@@ -1084,6 +1090,7 @@
     function setLang(lang) {
       document.documentElement.lang = lang;
       document.querySelectorAll('a[href^="about.html"]').forEach(a => a.href = "about.html?lang=" + lang);
+      document.querySelectorAll('a[href^="calisma-profili.html"]').forEach(a => a.href = "calisma-profili.html?lang=" + lang);
       const trBtn = document.getElementById('lang-tr');
       const enBtn = document.getElementById('lang-en');
 
