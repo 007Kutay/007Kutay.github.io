@@ -850,44 +850,96 @@
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-start pt-gutter-lg border-t border-ios-border">
                 <span class="sm:col-span-3 font-mono text-mono-sm text-ios-ink-tertiary pt-2" data-i18n="skills_general">Genel Yetenekler</span>
                 <div class="sm:col-span-9 flex flex-col gap-gutter-md">
-                  <div class="flex flex-col gap-gutter-sm">
+                  <div class="frosted-inner-surface rounded-lg p-gutter-md flex flex-col gap-gutter-md">
                     <span class="font-mono text-mono-sm text-ios-ink-secondary" data-i18n="gy_comp_label">Yetkinlik Envanteri · Başlangıç Noktası Akademi</span>
-                    <div class="flex flex-wrap gap-2.5">
-                    <span class="skill-pill font-mono text-mono-md">
-                      <span data-i18n="gy_c1">Dayanıklılık & Stres Yönetimi</span>
-                      <span class="text-ios-ink-tertiary tabular-nums">4,8</span>
-                    </span>
-                    <span class="skill-pill font-mono text-mono-md">
-                      <span data-i18n="gy_c2">Sonuç Odaklılık</span>
-                      <span class="text-ios-ink-tertiary tabular-nums">4,8</span>
-                    </span>
-                    <span class="skill-pill font-mono text-mono-md">
-                      <span data-i18n="gy_c3">Öğrenme Çevikliği & Merak</span>
-                      <span class="text-ios-ink-tertiary tabular-nums">4,3</span>
-                    </span>
-                    <span class="skill-pill font-mono text-mono-md">
-                      <span data-i18n="gy_c4">Empati & Duygusal Zeka</span>
-                      <span class="text-ios-ink-tertiary tabular-nums">4,3</span>
-                    </span>
-                    <span class="skill-pill font-mono text-mono-md">
-                      <span data-i18n="gy_c5">İşbirliği & Takım Çalışması</span>
-                      <span class="text-ios-ink-tertiary tabular-nums">4,3</span>
-                    </span>
-                    <span class="skill-pill font-mono text-mono-md">
-                      <span data-i18n="gy_c6">Amaç & Etki Odaklılık</span>
-                      <span class="text-ios-ink-tertiary tabular-nums">4,0</span>
-                    </span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl gap-y-gutter-md">
+                      <div class="flex flex-col gap-1.5">
+                        <div class="flex items-baseline justify-between gap-gutter-sm">
+                          <span class="font-body text-body-sm text-ios-ink" data-i18n="gy_c1">Dayanıklılık & Stres Yönetimi</span>
+                          <span class="gy-score font-mono text-mono-sm text-ios-ink tabular-nums" data-v="4.8">4,8</span>
+                        </div>
+                        <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.08)"><div class="h-full rounded-full" style="width:96%;background:#F5F5F5"></div></div>
+                      </div>
+                      <div class="flex flex-col gap-1.5">
+                        <div class="flex items-baseline justify-between gap-gutter-sm">
+                          <span class="font-body text-body-sm text-ios-ink" data-i18n="gy_c2">Sonuç Odaklılık</span>
+                          <span class="gy-score font-mono text-mono-sm text-ios-ink tabular-nums" data-v="4.8">4,8</span>
+                        </div>
+                        <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.08)"><div class="h-full rounded-full" style="width:96%;background:#F5F5F5"></div></div>
+                      </div>
+                      <div class="flex flex-col gap-1.5">
+                        <div class="flex items-baseline justify-between gap-gutter-sm">
+                          <span class="font-body text-body-sm text-ios-ink" data-i18n="gy_c3">Öğrenme Çevikliği & Merak</span>
+                          <span class="gy-score font-mono text-mono-sm text-ios-ink tabular-nums" data-v="4.3">4,3</span>
+                        </div>
+                        <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.08)"><div class="h-full rounded-full" style="width:86%;background:#F5F5F5"></div></div>
+                      </div>
+                      <div class="flex flex-col gap-1.5">
+                        <div class="flex items-baseline justify-between gap-gutter-sm">
+                          <span class="font-body text-body-sm text-ios-ink" data-i18n="gy_c4">Empati & Duygusal Zeka</span>
+                          <span class="gy-score font-mono text-mono-sm text-ios-ink tabular-nums" data-v="4.3">4,3</span>
+                        </div>
+                        <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.08)"><div class="h-full rounded-full" style="width:86%;background:#F5F5F5"></div></div>
+                      </div>
+                      <div class="flex flex-col gap-1.5">
+                        <div class="flex items-baseline justify-between gap-gutter-sm">
+                          <span class="font-body text-body-sm text-ios-ink" data-i18n="gy_c5">İşbirliği & Takım Çalışması</span>
+                          <span class="gy-score font-mono text-mono-sm text-ios-ink tabular-nums" data-v="4.3">4,3</span>
+                        </div>
+                        <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.08)"><div class="h-full rounded-full" style="width:86%;background:#F5F5F5"></div></div>
+                      </div>
+                      <div class="flex flex-col gap-1.5">
+                        <div class="flex items-baseline justify-between gap-gutter-sm">
+                          <span class="font-body text-body-sm text-ios-ink" data-i18n="gy_c6">Amaç & Etki Odaklılık</span>
+                          <span class="gy-score font-mono text-mono-sm text-ios-ink tabular-nums" data-v="4.0">4,0</span>
+                        </div>
+                        <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.08)"><div class="h-full rounded-full" style="width:80%;background:#F5F5F5"></div></div>
+                      </div>
                     </div>
                   </div>
-                  <div class="flex flex-col gap-gutter-sm">
+                  <div class="frosted-inner-surface rounded-lg p-gutter-md flex flex-col gap-gutter-md">
                     <span class="font-mono text-mono-sm text-ios-ink-secondary" data-i18n="gy_team_label">Takım Rolleri · Sova Team Styles</span>
-                    <div class="flex flex-wrap gap-2.5">
-                    <span class="skill-pill font-mono text-mono-md">
-                      <span data-i18n="gy_r1">Architect</span>
-                    </span>
-                    <span class="skill-pill font-mono text-mono-md">
-                      <span data-i18n="gy_r2">Energiser</span>
-                    </span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl gap-y-gutter-sm">
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-body text-body-sm text-ios-ink w-24 shrink-0">Architect</span>
+                        <div class="flex flex-1 gap-1" role="img" aria-label="Architect 4/5"><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span></div>
+                        <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums w-7 text-right">4/5</span>
+                      </div>
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-body text-body-sm text-ios-ink w-24 shrink-0">Energiser</span>
+                        <div class="flex flex-1 gap-1" role="img" aria-label="Energiser 4/5"><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span></div>
+                        <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums w-7 text-right">4/5</span>
+                      </div>
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-body text-body-sm text-ios-ink-secondary w-24 shrink-0">Connector</span>
+                        <div class="flex flex-1 gap-1" role="img" aria-label="Connector 3/5"><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span></div>
+                        <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums w-7 text-right">3/5</span>
+                      </div>
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-body text-body-sm text-ios-ink-secondary w-24 shrink-0">Auditor</span>
+                        <div class="flex flex-1 gap-1" role="img" aria-label="Auditor 3/5"><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span></div>
+                        <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums w-7 text-right">3/5</span>
+                      </div>
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-body text-body-sm text-ios-ink-secondary w-24 shrink-0">Harmoniser</span>
+                        <div class="flex flex-1 gap-1" role="img" aria-label="Harmoniser 2/5"><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span></div>
+                        <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums w-7 text-right">2/5</span>
+                      </div>
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-body text-body-sm text-ios-ink-secondary w-24 shrink-0">Catalyst</span>
+                        <div class="flex flex-1 gap-1" role="img" aria-label="Catalyst 2/5"><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span></div>
+                        <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums w-7 text-right">2/5</span>
+                      </div>
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-body text-body-sm text-ios-ink-secondary w-24 shrink-0">Director</span>
+                        <div class="flex flex-1 gap-1" role="img" aria-label="Director 2/5"><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span></div>
+                        <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums w-7 text-right">2/5</span>
+                      </div>
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-body text-body-sm text-ios-ink-secondary w-24 shrink-0">Analyst</span>
+                        <div class="flex flex-1 gap-1" role="img" aria-label="Analyst 2/5"><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:#F5F5F5"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span><span class="h-1.5 flex-1 rounded-full" style="background:rgba(255,255,255,0.08)"></span></div>
+                        <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums w-7 text-right">2/5</span>
+                      </div>
                     </div>
                   </div>
                   <a href="calisma-profili.html" class="arch-pill self-start inline-flex items-center gap-gutter-sm h-9 px-4 rounded-full text-ios-ink hover:bg-white/10 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
@@ -1004,8 +1056,6 @@
         skills_general: "Genel Yetenekler",
         gy_comp_label: "Yetkinlik Envanteri · Başlangıç Noktası Akademi",
         gy_team_label: "Takım Rolleri · Sova Team Styles",
-        gy_r1: "Architect",
-        gy_r2: "Energiser",
         work_profile_link: "Değerlendirmenin tamamı",
         gy_c1: "Dayanıklılık & Stres Yönetimi",
         gy_c2: "Sonuç Odaklılık",
@@ -1079,8 +1129,6 @@
         skills_general: "General Abilities",
         gy_comp_label: "Competency Inventory · Başlangıç Noktası Akademi",
         gy_team_label: "Team Roles · Sova Team Styles",
-        gy_r1: "Architect",
-        gy_r2: "Energiser",
         work_profile_link: "See the full assessment",
         gy_c1: "Resilience & Stress Management",
         gy_c2: "Results Orientation",
@@ -1178,6 +1226,7 @@
         trBtn.setAttribute('aria-pressed', 'false');
       }
 
+      document.querySelectorAll('.gy-score').forEach(el => { const v = Number(el.dataset.v).toFixed(1); el.textContent = lang === 'tr' ? v.replace('.', ',') : v; });
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (translations[lang][key]) {
