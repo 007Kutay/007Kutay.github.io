@@ -236,8 +236,9 @@
     .exp-row-decathlon{ border-left: 2px solid #3643BA; padding-left: 16px; }
     .exp-row-beykent  { border-left: 2px solid #FFE600; padding-left: 16px; }
   </style>
+  <link rel="stylesheet" href="editorial.css">
 </head>
-<body class="bg-ios-bg text-ios-ink font-body antialiased selection:bg-white selection:text-[#080808]">
+<body class="editorial-home bg-ios-bg text-ios-ink font-body antialiased selection:bg-white selection:text-[#080808]">
   <!-- Dark Atmospheric Monochrome Background with Subtle Ambient Glows behind Frosted Templates -->
   <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
     <div class="absolute inset-0 bg-gradient-to-b from-[#080808] via-[#141414] to-[#242424]"></div>
@@ -276,11 +277,12 @@
 
     <main id="top" class="flex-1">
       <!-- Clean Architectural Intro Section (No Frosted Glass) -->
-      <section class="max-w-6xl mx-auto px-gutter-lg pt-section pb-section border-b border-ios-border">
+      <section class="hero-section max-w-6xl mx-auto px-gutter-lg pt-section pb-section">
         <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center overflow-hidden">
-          <span class="hero-monogram" aria-hidden="true">KNŞ</span>
+          
           <!-- Left Column: Availability, Bio & CTAs -->
           <div class="lg:col-span-7 flex flex-col gap-gutter-lg items-start">
+            <h1 class="hero-name">Kutay Necdet Şen</h1>
             <p data-i18n="hero_bio" class="font-body text-body-lg text-ios-ink max-w-prose text-pretty">
               İstanbul Beykent Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisiyim. Çalıştığım ortamlarda operasyonel süreçleri iyileştiriyor; tespit ettiğim verimsizlikleri kapatacak üretim odaklı projeler geliştiriyorum. Güncel olarak yapay zekâ asistanı projeleri üzerine çalışıyor, siber güvenlik alanında eğitim alıyorum.
             </p>
@@ -300,7 +302,7 @@
 
           <!-- Right Column: Clean Matte Engineering Dossier Card -->
           <aside class="lg:col-span-5 w-full">
-            <article class="arch-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <article class="dossier-card paper arch-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
               <header class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-ios-border">
                 <h2 class="font-title text-title-md text-ios-ink" data-i18n="dossier_title">Mühendislik Özeti</h2>
                 <span class="font-mono text-mono-sm text-ios-ink-secondary tabular-nums">2022 — 2026</span>
@@ -362,9 +364,72 @@
         </div>
 
         <!-- 2-Column Matte Architectural Project Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <div class="project-grid grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Secondary Card 2: Skibase -->
+          <article data-category="fullstack" class="project-card project-ski paper arch-card arch-card-interactive h-full rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <figure class="project-figure">
+                <img src="assets/skibase-preview.webp" alt="SkiBase — kayak merkezi karşılaştırma ekranı" width="1280" height="900" loading="lazy">
+                <figcaption data-i18n="ski_preview">Kayak merkezi karşılaştırma ekranı · Arşiv</figcaption>
+              </figure>
+              <header class="flex items-start justify-between gap-gutter-md">
+                <h3 class="font-title text-title-lg text-ios-ink">Skibase</h3>
+                <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums">2026</span>
+              </header>
+              <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="p3_desc">
+                Türkiye'nin başlıca kayak merkezleri için gerçek zamanlı pist ve hava durumu paneli. Mağaza içi satış danışmanları için 5 günlük tahmin, kar kalınlığı ve ekipman önerileri sunar.
+              </p>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-ios-border flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">React</span>
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Vite</span>
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Tailwind CSS</span>
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Vercel</span>
+              </div>
+
+              <a href="https://github.com/007Kutay/skibase" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-ios-ink hover:text-ios-ink-secondary transition-colors duration-150">
+                <span data-i18n="p_github">GitHub'da İncele</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Secondary Card 1: Visual Product Recognition -->
+          <article data-category="ai" class="project-card project-recognition arch-card arch-card-interactive h-full rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-gutter-xs sm:gap-gutter-md">
+                <h3 class="font-title text-title-lg text-ios-ink">Visual Product Recognition</h3>
+                <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums shrink-0">2025 — 2026</span>
+              </header>
+              <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="p2_desc">
+                Envanter eşleştirme için uçtan uca yapay zekâ boru hattı. Ürün görsellerini nesne tespiti için YOLO, metin çıkarımı için EasyOCR, Hugging Face NER ve TF-IDF benzerlik analiziyle işler.
+              </p>
+              <div class="recognition-flow" aria-label="YOLO, EasyOCR, NER, TF-IDF">
+                <span>YOLO</span><span aria-hidden="true">↓</span>
+                <span>EasyOCR</span><span aria-hidden="true">↓</span>
+                <span>NER / TF-IDF</span>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-ios-border flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Python</span>
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">YOLO</span>
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Streamlit</span>
+                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">SQLite</span>
+              </div>
+
+              <a href="https://github.com/007Kutay" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-ios-ink hover:text-ios-ink-secondary transition-colors duration-150">
+                <span data-i18n="p_github">GitHub'da İncele</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
           <!-- Featured Flagship Card -->
-          <article data-category="fullstack" class="project-card frosted-template md:col-span-2 rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg cursor-pointer hover:border-ios-border-strong transition-colors duration-150">
+          <article data-category="fullstack" class="project-card project-flux frosted-template md:col-span-2 rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg hover:border-ios-border-strong transition-colors duration-150">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
               <div class="lg:col-span-8 flex flex-col gap-gutter-md">
                 <div class="flex flex-wrap items-center gap-gutter-md">
@@ -400,64 +465,13 @@
             </footer>
           </article>
 
-          <!-- Secondary Card 1: Visual Product Recognition -->
-          <article data-category="ai" class="project-card arch-card arch-card-interactive h-full rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
-            <div class="flex flex-col gap-gutter-md">
-              <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-gutter-xs sm:gap-gutter-md">
-                <h3 class="font-title text-title-lg text-ios-ink">Visual Product Recognition</h3>
-                <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums shrink-0">2025 — 2026</span>
-              </header>
-              <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="p2_desc">
-                Envanter eşleştirme için uçtan uca yapay zekâ boru hattı. Ürün görsellerini nesne tespiti için YOLO, metin çıkarımı için EasyOCR, Hugging Face NER ve TF-IDF benzerlik analiziyle işler.
-              </p>
-            </div>
-
-            <footer class="pt-gutter-md border-t border-ios-border flex flex-wrap items-center justify-between gap-gutter-md">
-              <div class="flex flex-wrap items-center gap-gutter-xs">
-                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Python</span>
-                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">YOLO</span>
-                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Streamlit</span>
-                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">SQLite</span>
-              </div>
-
-              <a href="https://github.com/007Kutay" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-ios-ink hover:text-ios-ink-secondary transition-colors duration-150">
-                <span data-i18n="p_github">GitHub'da İncele</span>
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
-              </a>
-            </footer>
-          </article>
-
-          <!-- Secondary Card 2: Skibase -->
-          <article data-category="fullstack" class="project-card arch-card arch-card-interactive h-full rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
-            <div class="flex flex-col gap-gutter-md">
-              <header class="flex items-start justify-between gap-gutter-md">
-                <h3 class="font-title text-title-lg text-ios-ink">Skibase</h3>
-                <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums">2026</span>
-              </header>
-              <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="p3_desc">
-                Türkiye'nin başlıca kayak merkezleri için gerçek zamanlı pist ve hava durumu paneli. Mağaza içi satış danışmanları için 5 günlük tahmin, kar kalınlığı ve ekipman önerileri sunar.
-              </p>
-            </div>
-
-            <footer class="pt-gutter-md border-t border-ios-border flex flex-wrap items-center justify-between gap-gutter-md">
-              <div class="flex flex-wrap items-center gap-gutter-xs">
-                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">React</span>
-                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Vite</span>
-                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Tailwind CSS</span>
-                <span class="px-2.5 py-1 rounded-sm bg-ios-pill font-mono text-mono-sm text-ios-ink">Vercel</span>
-              </div>
-
-              <a href="https://github.com/007Kutay/skibase" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-ios-ink hover:text-ios-ink-secondary transition-colors duration-150">
-                <span data-i18n="p_github">GitHub'da İncele</span>
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
-              </a>
-            </footer>
-          </article>
-
           <!-- Full-Width Benchmark Spotlight Card: DD Benchmark -->
-          <article data-category="ai" class="project-card arch-card arch-card-interactive md:col-span-2 rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
-              <div class="flex flex-col gap-gutter-xs max-w-prose">
+          <article data-category="ai" class="project-card project-benchmark paper arch-card arch-card-interactive md:col-span-2 rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="benchmark-layout">
+              <figure class="benchmark-figure">
+                <img src="dogruluk_model_kaynak.png" alt="DD Benchmark — model ve kaynak doğruluk grafiği" width="1530" height="1278" loading="lazy">
+              </figure>
+              <div class="benchmark-copy flex flex-col gap-gutter-xs max-w-prose">
                 <div class="flex items-center gap-gutter-md">
                   <h3 class="font-title text-title-lg text-ios-ink">DD Benchmark</h3>
                   <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums">2026</span>
@@ -465,18 +479,17 @@
                 <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="p4_desc">
                   153 diferansiyel denklem sorusundan oluşan, 10 farklı dil modelini kıyaslayan kapsamlı değerlendirme seti; en yüksek başarı oranı %98 (gpt-oss-120b).
                 </p>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-gutter-lg">
+              <div class="benchmark-metrics flex flex-wrap items-center gap-gutter-lg">
                 <div class="flex flex-col gap-gutter-xs">
                   <span class="font-headline text-headline-md text-ios-ink tabular-nums">98%</span>
                   <span class="font-mono text-mono-sm text-ios-ink-secondary" data-i18n="p4_metric">En Yüksek Skor</span>
                 </div>
 
-                <a href="https://007kutay.github.io/dd-benchmark.html" target="_blank" rel="noopener noreferrer" class="arch-pill inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full font-label text-label-lg text-ios-ink hover:bg-white/10 transition-colors duration-150">
+                <a href="dd-benchmark.html" target="_blank" rel="noopener noreferrer" class="arch-pill inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full font-label text-label-lg text-ios-ink hover:bg-white/10 transition-colors duration-150">
                   <span data-i18n="p_details">Detayları Gör</span>
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
                 </a>
+              </div>
               </div>
             </div>
           </article>
@@ -484,8 +497,8 @@
       </section>
 
       <!-- DEDICATED FROSTED GLASS TEMPLATE 1: Experience & Education -->
-      <section id="experience" class="max-w-6xl mx-auto px-gutter-lg py-gutter-lg">
-        <div class="frosted-template rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-xl">
+      <section id="experience" class="experience-section paper">
+        <div class="experience-inner max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
             <div class="lg:col-span-4 flex flex-col gap-gutter-xs">
               <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-ios-ink" data-i18n="exp_heading">Deneyim & Eğitim</h2>
@@ -540,7 +553,7 @@
           </div>
 
           <!-- Inner Subpanel for Parallel Career & Academic Roadmap -->
-          <div class="frosted-inner-surface rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="roadmap-panel frosted-inner-surface rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
             <div class="flex flex-wrap items-center justify-between gap-gutter-md">
               <div class="flex flex-wrap items-center gap-gutter-sm">
                 <button type="button" data-lane="lane-beykent" data-brand="#FFE600" onclick="highlightLane('lane-beykent')" class="roadmap-legend frosted-chip inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full  transition-all duration-150">
@@ -583,14 +596,14 @@
                 </defs>
 
                 
-                <g stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="4 4">
+                <g stroke="rgba(24,24,24,0.16)" stroke-width="1" stroke-dasharray="4 4">
                   <line x1="110" y1="44" x2="110" y2="335"></line>
                   <line x1="320" y1="44" x2="320" y2="335"></line>
                   <line x1="720" y1="44" x2="720" y2="335"></line>
                   <line x1="810" y1="44" x2="810" y2="335"></line>
                   <line x1="965" y1="44" x2="965" y2="335"></line>
                 </g>
-                <g fill="#A3A3A3" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+                <g fill="#545454" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">
                   <text x="110" y="362">SEP 2022</text>
                   <text x="320" y="362">JUN 2023</text>
                   <text x="720" y="362">JUL 2025</text>
@@ -607,7 +620,7 @@
                   <line x1="110" y1="165" x2="110" y2="118" stroke="#FFE600" stroke-width="1.75" opacity="0.85"></line>
                   <rect x="28" y="64" width="190" height="52" rx="26" fill="rgba(20, 20, 20, 0.92)" stroke="#FFE600" stroke-width="1.35"></rect>
                   <circle cx="54" cy="90" r="16" fill="#FFE600" stroke="#FFE600" stroke-width="1.5"></circle>
-                  <text x="54" y="94" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">BU</text>
+                  <text x="54" y="94" fill="#1c1c1c" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">BU</text>
                   <text x="78" y="86" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Beykent University</text>
                   <text x="78" y="103" fill="#FFE600" font-family="system-ui, sans-serif" font-size="11" font-weight="500">Sep 2022 · B.Sc.</text>
                   <circle cx="965" cy="175" r="10" fill="#FFE600"></circle>
@@ -861,7 +874,7 @@
 
       <!-- Clean Architectural Contact Section (No Frosted Glass) -->
       <section id="contact" class="max-w-6xl mx-auto px-gutter-lg pt-gutter-xl pb-section">
-        <div class="arch-card rounded-xl p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-xl">
+        <div class="contact-panel paper arch-card rounded-xl p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-xl">
           <div class="flex flex-col gap-gutter-sm max-w-prose">
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-ios-ink" data-i18n="contact_heading">Birlikte üretelim.</h2>
             <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="contact_sub">
@@ -907,6 +920,7 @@
   <script>
     const translations = {
       tr: {
+        ski_preview: "Kayak merkezi karşılaştırma ekranı · Arşiv",
         nav_about: "Hakkımda",
         about_heading: "Kutay Necdet Şen kimdir?",
         about_heading_short: "Kimdir?",
@@ -970,6 +984,7 @@
         toast_copied: "E-posta adresi kopyalandı"
       },
       en: {
+        ski_preview: "Ski resort comparison screen · Archive",
         nav_about: "About",
         about_heading: "Who is Kutay Necdet Şen?",
         about_heading_short: "About",
@@ -1059,6 +1074,7 @@
       const periodEl = document.getElementById('roadmap-info-period');
 
       document.querySelectorAll('.roadmap-lane').forEach(lane => {
+        lane.setAttribute('aria-pressed', lane.id === laneId ? 'true' : 'false');
         if (!laneId || lane.id === laneId) {
           lane.style.opacity = '1';
         } else {
@@ -1068,6 +1084,7 @@
 
       document.querySelectorAll('.roadmap-legend').forEach(btn => {
         const isSelected = laneId && btn.getAttribute('data-lane') === laneId;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
         const brandColor = btn.getAttribute('data-brand');
         if (isSelected) {
           btn.style.borderColor = brandColor;
@@ -1168,6 +1185,7 @@
 
     // Scroll fade-in
     (function() {
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const io = new IntersectionObserver(function(entries) {
         entries.forEach(function(e) {
           if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
@@ -1179,7 +1197,7 @@
       });
     })();
   </script>
-<script>if(new URLSearchParams(location.search).get("lang")==="en") setLang("en");</script>
+<script>setLang(new URLSearchParams(location.search).get("lang")==="en" ? "en" : "tr");</script>
 
   <!-- Bottom Tab Bar (xl+ hidden) -->
   <nav class="bottom-nav" aria-label="Tab navigation">
