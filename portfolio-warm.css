@@ -52,8 +52,8 @@ body.warm-preview {
   border-radius: 32px;
   border: 1px solid rgba(232,222,210,.22);
   background: rgba(38,35,32,.92);
-  backdrop-filter: blur(20px) saturate(125%);
-  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  backdrop-filter: blur(8px) saturate(125%);
+  -webkit-backdrop-filter: blur(8px) saturate(125%);
   box-shadow: 0 12px 24px rgba(0,0,0,.13), inset 0 1px rgba(255,255,255,.04);
 }
 .warm-preview .arch-nav nav { gap: clamp(16px,1.8vw,27px); }
@@ -232,7 +232,6 @@ body.warm-preview {
 .warm-preview .bottom-nav-item { color: var(--warm-dim); }
 .warm-preview .bottom-nav-item:is(:active,.active,:hover) { color: var(--warm-ink); }
 .warm-preview #copy-toast { bottom: 80px; background: var(--warm-silver); color: #24201d; }
-.warm-preview .fade-in-up, .warm-preview .fade-in-up.visible { opacity: 1; transform: none; }
 .warm-about #about .frosted-template {
   background: linear-gradient(145deg, #292521, #211f1c);
   border: 1px solid var(--warm-line-strong);

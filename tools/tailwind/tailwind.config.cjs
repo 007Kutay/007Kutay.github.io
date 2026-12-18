@@ -1,0 +1,63 @@
+module.exports = {
+      darkMode: 'class',
+      content: {
+        relative: true,
+        files: ['../../index.html', '../../about.html', '../../calisma-profili.html']
+      },
+      plugins: [require('@tailwindcss/forms'), require('@tailwindcss/container-queries')],
+      theme: {
+        extend: {
+          colors: {
+            'ios-bg': '#080808',
+            'ios-surface': '#181818',
+            'ios-surface-elevated': '#242424',
+            'ios-ink': '#F5F5F5',
+            'ios-ink-secondary': '#A3A3A3',
+            'ios-ink-tertiary': '#858585',
+            'ios-border': 'rgba(255, 255, 255, 0.08)',
+            'ios-border-strong': 'rgba(255, 255, 255, 0.18)',
+            'ios-accent': '#FFFFFF',
+            'ios-accent-hover': '#E5E5E5',
+            'ios-pill': 'rgba(255, 255, 255, 0.05)',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '22px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+          },
+          fontFamily: {
+            'display': ['system-ui', '"Segoe UI"', 'sans-serif'],
+            'headline': ['system-ui', '"Segoe UI"', 'sans-serif'],
+            'title': ['system-ui', '"Segoe UI"', 'sans-serif'],
+            'body': ['system-ui', '"Segoe UI"', 'sans-serif'],
+            'label': ['system-ui', '"Segoe UI"', 'sans-serif'],
+            'mono': ['system-ui', '"Segoe UI"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['21px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-lg-mobile': ['19px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['16px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
