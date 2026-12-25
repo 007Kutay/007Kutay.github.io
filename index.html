@@ -165,7 +165,7 @@
     .exp-row-decathlon{ border-left: 2px solid #3643BA; padding-left: 16px; }
     .exp-row-beykent  { border-left: 2px solid #FFE600; padding-left: 16px; }
   </style>
-  <link rel="stylesheet" href="portfolio-warm.css?v=neutral-1">
+  <link rel="stylesheet" href="portfolio-warm.css?v=neutral-2">
   <link rel="stylesheet" href="assets/tailwind.min.css?v=1">
 </head>
 <body class="warm-preview warm-home bg-ios-bg text-ios-ink font-body antialiased selection:bg-white selection:text-[#080808]" style="background-color: #141414;">
@@ -276,7 +276,7 @@
           <!-- Category Filter Pills -->
           <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter projects">
             <button type="button" data-filter="all" onclick="filterProjects('all')" aria-pressed="true" class="filter-btn inline-flex items-center px-3.5 py-1.5 rounded-full bg-white text-[#080808] font-semibold transition-colors duration-150">
-              <span class="font-label text-label-md" data-i18n="filter_all">Tümü (4)</span>
+              <span class="font-label text-label-md" data-i18n="filter_all">Tümü (5)</span>
             </button>
             <button type="button" data-filter="fullstack" onclick="filterProjects('fullstack')" aria-pressed="false" class="filter-btn arch-pill inline-flex items-center px-3.5 py-1.5 rounded-full text-ios-ink hover:border-ios-border-strong transition-colors duration-150">
               <span class="font-label text-label-md" data-i18n="filter_fs">Full-Stack</span>
@@ -431,6 +431,41 @@
                   <img src="assets/dd-benchmark-card.webp" width="720" height="519" loading="lazy" decoding="async" alt="DD Benchmark zorluk ve kategoriye göre doğruluk ısı haritası / accuracy heatmap">
                 </a>
                 <figcaption data-i18n="p4_visual">Gerçek test sonuçları · Zorluk ve kategoriye göre doğruluk</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- Full-Width Card: AI model comparison -->
+          <article data-category="ai" class="project-card warm-compare arch-card arch-card-interactive md:col-span-2 rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="project-feature-layout compare-layout">
+              <div class="project-feature-copy flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-ios-ink" data-i18n="p5_title">Aynı Prompt, Beş Yapay Zekâ</h3>
+                  <span class="font-mono text-mono-sm text-ios-ink-tertiary tabular-nums">2026</span>
+                </div>
+                <p class="font-body text-body-md text-ios-ink-secondary text-pretty" data-i18n="p5_desc">
+                  Aynı dört işi beş yapay zekâ modeline dört farklı promptla yaptırdığım karşılaştırma. Kod, resim, metin ve proje çıktıları puan, maliyet ve hız yönünden değerlendirildi.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-lg">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-headline text-headline-md text-ios-ink tabular-nums">79</span>
+                    <span class="font-mono text-mono-sm text-ios-ink-secondary" data-i18n="p5_metric">Karşılaştırılan Çıktı</span>
+                  </div>
+
+                  <a href="https://github.com/007Kutay/model-karsilastirma" target="_blank" rel="noopener noreferrer" class="arch-pill inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full font-label text-label-lg text-ios-ink hover:bg-white/10 transition-colors duration-150">
+                    <span data-i18n="p_github">GitHub'da İncele</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                  </a>
+                </div>
+              </div>
+              <figure class="project-figure compare-figure">
+                <div class="compare-chart">
+                  <div class="compare-row"><strong>P0</strong><span data-i18n="p5_l0">Kendi kısa cümlem</span><div class="compare-track" aria-hidden="true"><i style="width:48%"></i></div><b class="tabular-nums" data-i18n="p5_v0">2,4</b></div>
+                  <div class="compare-row"><strong>P1</strong><span data-i18n="p5_l1">Yapay zekâ yazdı</span><div class="compare-track" aria-hidden="true"><i style="width:73.5%"></i></div><b class="tabular-nums" data-i18n="p5_v1">3,7</b></div>
+                  <div class="compare-row"><strong>P2</strong><span data-i18n="p5_l2">Önce soru sordu</span><div class="compare-track" aria-hidden="true"><i style="width:74.2%"></i></div><b class="tabular-nums" data-i18n="p5_v2">3,7</b></div>
+                  <div class="compare-row"><strong>P3</strong><span data-i18n="p5_l3">Kuralları net</span><div class="compare-track" aria-hidden="true"><i style="width:82.5%"></i></div><b class="tabular-nums" data-i18n="p5_v3">4,1</b></div>
+                </div>
+                <figcaption data-i18n="p5_visual">Prompt türüne göre ortalama puan · 5 üzerinden</figcaption>
               </figure>
             </div>
           </article>
@@ -990,7 +1025,7 @@
         stat_bench: "LLM Testi",
         projects_heading: "Projeler",
         projects_sub: "Üretim ortamında çalışan sistemler, yapay zekâ boru hatları ve açık kaynak değerlendirme araçları.",
-        filter_all: "Tümü (4)",
+        filter_all: "Tümü (5)",
         filter_fs: "Full-Stack",
         filter_ai: "Yapay Zekâ",
         p1_visual: "Kapı kontrol paneli · Proje arşivinden",
@@ -1014,6 +1049,18 @@
         p3_desc: "Türkiye'nin başlıca kayak merkezleri için gerçek zamanlı pist ve hava durumu paneli. Mağaza içi satış danışmanları için 5 günlük tahmin, kar kalınlığı ve ekipman önerileri sunar.",
         p4_desc: "153 diferansiyel denklem sorusundan oluşan, 10 farklı dil modelini kıyaslayan kapsamlı değerlendirme seti; en yüksek başarı oranı %98 (gpt-oss-120b).",
         p4_metric: "En Yüksek Skor",
+        p5_title: "Aynı Prompt, Beş Yapay Zekâ",
+        p5_desc: "Aynı dört işi beş yapay zekâ modeline dört farklı promptla yaptırdığım karşılaştırma. Kod, resim, metin ve proje çıktıları puan, maliyet ve hız yönünden değerlendirildi.",
+        p5_metric: "Karşılaştırılan Çıktı",
+        p5_visual: "Prompt türüne göre ortalama puan · 5 üzerinden",
+        p5_l0: "Kendi kısa cümlem",
+        p5_l1: "Yapay zekâ yazdı",
+        p5_l2: "Önce soru sordu",
+        p5_l3: "Kuralları net",
+        p5_v0: "2,4",
+        p5_v1: "3,7",
+        p5_v2: "3,7",
+        p5_v3: "4,1",
         exp_heading: "Deneyim & Eğitim",
         exp_sub: "Üretim ortamında API geliştirme, saha satış danışmanlığı ve mühendislik eğitiminin paralel ilerleyişi.",
         exp1_date: "Tem — Ağu 2025",
@@ -1071,7 +1118,7 @@
         stat_bench: "LLM Eval Qs",
         projects_heading: "Projects",
         projects_sub: "Production web systems, computer vision pipelines, and open-source evaluation benchmarks.",
-        filter_all: "All (4)",
+        filter_all: "All (5)",
         filter_fs: "Full-Stack",
         filter_ai: "AI & ML",
         p1_visual: "Door control panel · From the project archive",
@@ -1095,6 +1142,18 @@
         p3_desc: "Real-time ski resort dashboard for Turkey's major slopes. Displays weather conditions, 5-day forecasts, snow depth, and equipment recommendations for in-store consultants.",
         p4_desc: "153-question differential equations benchmark evaluating 10 language models, with top accuracy reaching 98% (gpt-oss-120b).",
         p4_metric: "Top Accuracy",
+        p5_title: "Same Prompt, Five AIs",
+        p5_desc: "A comparison of five AI models on the same four jobs, each asked with four different prompts. Code, image, text and project outputs were compared on score, cost and speed.",
+        p5_metric: "Outputs Compared",
+        p5_visual: "Average score by prompt type · out of 5",
+        p5_l0: "My own short line",
+        p5_l1: "Written by AI",
+        p5_l2: "AI asked first",
+        p5_l3: "Clear rules",
+        p5_v0: "2.4",
+        p5_v1: "3.7",
+        p5_v2: "3.7",
+        p5_v3: "4.1",
         exp_heading: "Experience & Education",
         exp_sub: "Parallel track across production API engineering, technical retail advisory, and computer science.",
         exp1_date: "Jul — Aug 2025",

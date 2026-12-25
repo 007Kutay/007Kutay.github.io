@@ -527,3 +527,49 @@ body.warm-preview {
   .warm-preview #projects .project-figure { max-width: 350px; }
   .warm-preview #projects .recognition-flow { min-height: 212px; }
 }
+
+/* AI model comparison card: coral identity, native chart instead of a screenshot. */
+.warm-preview .warm-compare,
+.warm-preview .warm-compare:hover {
+  --project-accent: #f2a88f;
+  --project-line: #65483f;
+  background: #2a1f1c;
+}
+.warm-preview .warm-compare .project-feature-copy a { color: var(--project-accent); }
+.warm-preview #projects .warm-compare .tabular-nums:has(+ [data-i18n="p5_metric"]) {
+  font-size: 36px;
+  color: var(--project-accent);
+  line-height: 1;
+}
+.warm-preview #projects .compare-figure { max-width: 340px; }
+.warm-preview .compare-chart {
+  display: grid;
+  gap: 14px;
+  padding: 18px 16px;
+  border: 1px solid var(--project-line);
+  border-radius: 10px;
+  background: #211815;
+}
+.warm-preview .compare-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0,1fr) auto;
+  gap: 6px 8px;
+  align-items: baseline;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #e0c9c0;
+}
+.warm-preview .compare-row :is(strong,b) { color: #faf1ed; font-weight: 600; }
+.warm-preview .compare-row b { font-size: 13px; grid-column: 3; grid-row: 1; }
+.warm-preview .compare-track {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 0 4px 4px 0;
+  background: rgba(242,168,143,.13);
+}
+.warm-preview .compare-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--project-accent);
+}
